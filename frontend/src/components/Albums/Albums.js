@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
+import { Alert, Spinner } from "react-bootstrap";
 
 import Pagination from "../Common/Pagination/Pagination";
 import AlbumService from '../../services/AlbumService';
@@ -66,19 +67,19 @@ const Albums = (props) => {
         setCurrentPage(maxPage);
     }
 
-    if (loading){
+    if (error){
         return (
-            <div>
-                Loading...
-            </div>
+            <Alert data-testid="albums-error">
+                <Alert.Heading>
+                    Error: {error}
+                </Alert.Heading>
+            </Alert>
         )
     };
 
-    if (error){
+    if (loading){
         return (
-            <div>
-                Error: {error}
-            </div>
+            <Spinner data-testid="albums-spinner" animation={"grow"} variant={"primary"}/>
         )
     };
 
@@ -96,7 +97,7 @@ const Albums = (props) => {
                 onLastPageClick={onLastPageClick}
             />
             {albums.map((album) => {
-                return <AlbumListItem album={album} />;
+                return <AlbumListItem key={album.id} album={album} />;
             })}
             <Pagination
                 minPage={minPage}
