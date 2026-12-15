@@ -32,7 +32,7 @@ const Album = () => {
         negative: 0,
         neutral: 0,
         positive: 0,
-    })
+    });
     const [isStatistics, setIsStatistics] = useState(false);
     const [songsRatings, setSongsRatings] = useState({});
 
@@ -41,7 +41,7 @@ const Album = () => {
             .then((response) => {
                 const data = response.data;
                 setReviewsStatistics(data);
-                setIsStatistics(Boolean(data.total));   // сбрасываем и в false-случае
+                setIsStatistics(Boolean(data.total));
                 if (data.total) {
                     AlbumService.fetchReviews(id)
                         .then((r) => setReviews(r.data))
@@ -74,87 +74,69 @@ const Album = () => {
 
     const handleReviewAdded = () => {
         fetchAlbumReviews();
-    }
+    };
 
     const onSongRatingChange = (songId, value) => {
         const prevValue = songsRatings[songId];
-        setSongsRatings(
-            prev => ({
-                ...prev,
-                [songId]: value
-            })
-        )
-        const data = {
-            rating: value
-        }
-        SongService.rateSong(songId, data)
-            .catch((e) => {
-                setSongsRatings(prevState => ({...prevState, [songId]: prevValue}))
-            })
-    }
+        setSongsRatings((prev) => ({
+            ...prev,
+            [songId]: value,
+        }));
+        SongService.rateSong(songId, { rating: value }).catch(() => {
+            setSongsRatings((prevState) => ({
+                ...prevState,
+                [songId]: prevValue,
+            }));
+        });
+    };
 
     const onRatingChange = (value) => {
         const prev = userAlbumData.rating;
-        setUserAlbumData(
-            prevstate => ({
-                ...prevstate,
-                rating: value
-            })
-        );
-        const data = {
+        setUserAlbumData((prevstate) => ({
+            ...prevstate,
             rating: value,
-        }
-        AlbumService.rateAlbum(id, data)
-            .catch((e) => {
-                setUserAlbumData(s => ({...s, rating: prev}));
-                setError(e.toString());
-            })
-    }
+        }));
+        AlbumService.rateAlbum(id, { rating: value }).catch((e) => {
+            setUserAlbumData((s) => ({...s, rating: prev}));
+            setError(e.toString());
+        });
+    };
 
     const onListenedClick = () => {
         const prev = userAlbumData.listened;
-        setUserAlbumData(
-            prevstate => ({
-                ...prevstate,
-                listened: !prevstate.listened,
-            })
-        )
-        AlbumService.listenAlbum(id)
-            .catch((e) => {
-                setUserAlbumData(s => ({...s, listened: prev}))
-                setError(e.toString());
-            })
-    }
+        setUserAlbumData((prevstate) => ({
+            ...prevstate,
+            listened: !prevstate.listened,
+        }));
+        AlbumService.listenAlbum(id).catch((e) => {
+            setUserAlbumData((s) => ({...s, listened: prev}));
+            setError(e.toString());
+        });
+    };
 
     const onWishlistClick = () => {
         const prev = userAlbumData.wishlist;
-        setUserAlbumData(
-            prevstate => ({
-                ...prevstate,
-                wishlist: !prevstate.wishlist,
-            })
-        )
-        AlbumService.wishlistAlbum(id)
-            .catch((e) => {
-                setUserAlbumData(s => ({...s, wishlist: prev}));
-                setError(e.toString());
-            })
-    }
+        setUserAlbumData((prevstate) => ({
+            ...prevstate,
+            wishlist: !prevstate.wishlist,
+        }));
+        AlbumService.wishlistAlbum(id).catch((e) => {
+            setUserAlbumData((s) => ({...s, wishlist: prev}));
+            setError(e.toString());
+        });
+    };
 
     const onFavouriteClick = () => {
         const prev = userAlbumData.favourite;
-        setUserAlbumData(
-            prevstate => ({
-                ...prevstate,
-                favourite: !prevstate.favourite,
-            })
-        )
-        AlbumService.favouriteAlbum(id)
-            .catch((e) => {
-                setUserAlbumData(state => ({...state, favourite: prev}));
-                setError(e.toString());
-            })
-    }
+        setUserAlbumData((prevstate) => ({
+            ...prevstate,
+            favourite: !prevstate.favourite,
+        }));
+        AlbumService.favouriteAlbum(id).catch((e) => {
+            setUserAlbumData((state) => ({...state, favourite: prev}));
+            setError(e.toString());
+        });
+    };
 
     if (error) {
         return (
@@ -163,13 +145,17 @@ const Album = () => {
                     Error: {error}
                 </Alert.Heading>
             </Alert>
-        )
+        );
     }
 
     if (!album) {
         return (
-            <Spinner data-testid="album-spinner" animation={"grow"} variant={"primary"}/>
-        )
+            <Spinner
+                data-testid="album-spinner"
+                animation={"grow"}
+                variant={"primary"}
+            />
+        );
     }
 
     return (
@@ -197,13 +183,16 @@ const Album = () => {
                     reviewsStatistics={reviewsStatistics}
                 />
                 {isAuthenticated && (
-                    <div className="album-review-form mt-3">
-                        <ReviewForm albumId={id} onReviewAdded={handleReviewAdded}/>
+                    <div className="album-review-form">
+                        <ReviewForm
+                            albumId={id}
+                            onReviewAdded={handleReviewAdded}
+                        />
                     </div>
                 )}
             </Container>
         </div>
-    )
+    );
 };
 
 export default Album;
