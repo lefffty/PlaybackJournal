@@ -7,7 +7,7 @@ import HeartIcon from "../Common/HeartIcon/HeartIcon";
 
 const ArtistItem = ({artist, isAuthenticated, userArtistData, onFavouriteClick}) => {
     return (
-        <Card className="mb-3 border-0">
+        <Card data-testid="artist-item" className="mb-3 border-0">
             <Row className="g-0">
                 <Col md={4}>
                     <Card.Img

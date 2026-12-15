@@ -8,7 +8,7 @@ const ItemGrid = ({urlPathName, itemsName, itemId, items, urlPath, kind}) => {
     const nameKey = urlPath === 'artists' ? 'username' : 'name';
 
     return (
-        <Card className="mb-3 border-0">
+        <Card className="mb-3 border-0" data-testid={`item-grid-${kind}`}>
             <Card.Body>
                 <Card.Header className="fs-3 mb-3">
                     <div className="d-flex align-items-end" style={{height: '50px'}}>
