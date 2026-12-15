@@ -5,7 +5,7 @@ import {Card, Col, Row} from 'react-bootstrap';
 import {Spinner, Alert} from "react-bootstrap";
 
 import ScaleRating from "../Common/ScaleRating/ScaleRating";
-import SongService from "../../services/Song";
+import SongService from "../../services/SongService";
 
 const Song = (props) => {
     const params = useParams();
