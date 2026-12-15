@@ -1,41 +1,67 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Container from "react-bootstrap/Container";
-import { Button, Card, Form } from 'react-bootstrap';
+import { Alert, Button, Card, Form } from "react-bootstrap";
 
 import ReviewService from "../../../services/ReviewService";
 
-const CommentForm = ({reviewId, onCommentAdded}) => {
-    const [error, setError] = useState(false);
+const CommentForm = ({ reviewId, onCommentAdded }) => {
+    const [validationError, setValidationError] = useState(false);
+    const [apiError, setApiError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
     const [commentData, setCommentData] = useState({
         review: reviewId,
-        text: '',
-    })
+        text: "",
+    });
 
     const onSubmitClick = (e) => {
         e.preventDefault();
-        if (!commentData.text.trim()){
-            setError(true);
+        setApiError("");
+
+        if (!commentData.text.trim()) {
+            setValidationError(true);
+            return;
         }
-        else{
-            ReviewService.createComment(commentData)
-            .then(
-                () => {
-                    setCommentData({review: reviewId, text: ''})
-                    setError(false);
-                    if (onCommentAdded) onCommentAdded();
-                }
-            )
-            .catch(
-                (e) => setError(e.toString())
-            )
-        }
-    }
+
+        setSubmitting(true);
+        ReviewService.createComment({
+            review: reviewId,
+            text: commentData.text,
+        })
+            .then(() => {
+                setCommentData({ review: reviewId, text: "" });
+                setValidationError(false);
+                if (onCommentAdded) onCommentAdded();
+            })
+            .catch((err) => {
+                setApiError(err.toString());
+            })
+            .finally(() => {
+                setSubmitting(false);
+            });
+    };
+
+    const onTextChange = (e) => {
+        setCommentData({ ...commentData, text: e.target.value });
+        if (validationError) setValidationError(false);
+    };
 
     return (
         <Container>
-            <Card className="border-0 mx-auto" style={{maxWidth: '500px'}}>
+            <Card
+                className="border-0 mx-auto"
+                style={{ maxWidth: "500px" }}
+                data-testid="comment-form-card"
+            >
                 <Card.Body>
                     <Form>
+                        {apiError && (
+                            <Alert
+                                variant="danger"
+                                data-testid="comment-form-api-error"
+                            >
+                                {apiError}
+                            </Alert>
+                        )}
                         <Form.Group>
                             <Form.Label className="mb-2">
                                 Текст комментария
@@ -44,12 +70,10 @@ const CommentForm = ({reviewId, onCommentAdded}) => {
                                 as="textarea"
                                 rows={2}
                                 value={commentData.text}
-                                onChange={(e) => {
-                                    setCommentData({...commentData, text: e.target.value})
-                                    if (error) setError(false)
-                                }}
+                                onChange={onTextChange}
                                 className="mb-2"
-                                isInvalid={error}
+                                isInvalid={validationError}
+                                data-testid="comment-form-textarea"
                             />
                             <Form.Control.Feedback type="invalid">
                                 Поле не может быть пустым
@@ -59,6 +83,8 @@ const CommentForm = ({reviewId, onCommentAdded}) => {
                             type="submit"
                             onClick={onSubmitClick}
                             variant="light"
+                            disabled={submitting}
+                            data-testid="comment-form-submit"
                         >
                             Отправить
                         </Button>
@@ -66,7 +92,7 @@ const CommentForm = ({reviewId, onCommentAdded}) => {
                 </Card.Body>
             </Card>
         </Container>
-    )
-}
+    );
+};
 
 export default CommentForm;
