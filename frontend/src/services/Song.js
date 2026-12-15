@@ -14,4 +14,6 @@ class SongService {
     }
 }
 
-export default new SongService();
+const songService = new SongService();
+
+export default songService;

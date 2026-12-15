@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 
 import {useParams} from "react-router-dom";
 import Container from "react-bootstrap/Container";
@@ -35,73 +35,41 @@ const Album = () => {
     const [isStatistics, setIsStatistics] = useState(false);
     const [songsRatings, setSongsRatings] = useState({});
 
-    const fetchAlbum = () => {
-        AlbumService.readAlbum(id)
-            .then(
-                (response) => {
-                    setAlbum(response.data);
-                    const songs = response.data.songs;
-                    const initialRatings = {};
-                    songs.forEach(song => {
-                        initialRatings[song.id] = song.rating;
-                    })
-                    setSongsRatings(initialRatings);
-                }
-            )
-            .catch((e) => {
-                setAlbum(s => s);
-                setSongsRatings(s => s);
-                setError(e.toString());
-            })
-    }
-
-    const fetchUserAlbum = () => {
-        AlbumService.userAlbum(id)
-            .then(
-                (response) => {
-                    setUserAlbumData(response.data);
-                }
-            )
-    }
-
-    const fetchReviews = () => {
-        AlbumService.fetchReviews(id)
-            .then(
-                (response) => {
-                    const data = response.data;
-                    setReviews(data);
-                }
-            )
-            .catch(
-                (e) => setError(e.toString())
-            )
-    }
-
-    const fetchAlbumReviews = () => {
+    const fetchAlbumReviews = useCallback(() => {
         AlbumService.fetchStatistics(id)
-            .then(
-                (response) => {
-                    const data = response.data;
-                    setReviewsStatistics(data);
-                    if (data.total) {
-                        setIsStatistics(Boolean(data.total));
-                        fetchReviews();
-                    }
+            .then((response) => {
+                const data = response.data;
+                setReviewsStatistics(data);
+                setIsStatistics(Boolean(data.total));   // сбрасываем и в false-случае
+                if (data.total) {
+                    AlbumService.fetchReviews(id)
+                        .then((r) => setReviews(r.data))
+                        .catch((e) => setError(e.toString()));
                 }
-            )
-            .catch(
-                (e) => setError(e.toString())
-            )
-    }
+            })
+            .catch((e) => setError(e.toString()));
+    }, [id]);
 
-    useEffect(
-        () => {
-            fetchAlbum();
-            fetchAlbumReviews();
-            if (isAuthenticated) fetchUserAlbum();
-        },
-        [id]
-    )
+    useEffect(() => {
+        AlbumService.readAlbum(id)
+            .then((response) => {
+                setAlbum(response.data);
+                const initialRatings = {};
+                response.data.songs.forEach((song) => {
+                    initialRatings[song.id] = song.rating;
+                });
+                setSongsRatings(initialRatings);
+            })
+            .catch((e) => setError(e.toString()));
+
+        fetchAlbumReviews();
+
+        if (isAuthenticated) {
+            AlbumService.userAlbum(id)
+                .then((response) => setUserAlbumData(response.data))
+                .catch((e) => setError(e.toString()));
+        }
+    }, [id, isAuthenticated, fetchAlbumReviews]);
 
     const handleReviewAdded = () => {
         fetchAlbumReviews();

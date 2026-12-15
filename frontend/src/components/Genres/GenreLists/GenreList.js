@@ -12,10 +12,9 @@ const GenreList = ({listType, cardTitle}) => {
     const [data, setData] = useState([]);
     const [error, setError] = useState('');
 
-    const fetchFunction = GenreListFunction(listType);
-
     useEffect(
         () => {
+            const fetchFunction = GenreListFunction(listType);
             fetchFunction(id)
             .then(
                 (response) => {
@@ -28,7 +27,7 @@ const GenreList = ({listType, cardTitle}) => {
                 }
             )
         },
-        [id]
+        [listType, id]
     )
 
     if (!data){

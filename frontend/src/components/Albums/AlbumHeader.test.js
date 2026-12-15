@@ -101,7 +101,7 @@ describe("AlbumHeader component", () => {
 
     it('should always render AlbumActions', () => {
         renderComponent();
-        const actions = screen.getByTestId("album-actions");
+        expect(screen.getByTestId("album-actions")).toBeInTheDocument();
     });
 
     it('should render ScaleRating only for authenticated users', () => {

@@ -26,4 +26,6 @@ class ReviewsService {
     }
 }
 
-export default new ReviewsService();
+const reviewsService = new ReviewsService();
+
+export default reviewsService;

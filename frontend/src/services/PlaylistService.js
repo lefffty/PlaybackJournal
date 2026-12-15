@@ -34,4 +34,6 @@ class PlaylistService{
     }
 }
 
-export default new PlaylistService();
+const playlistService = new PlaylistService();
+
+export default playlistService;

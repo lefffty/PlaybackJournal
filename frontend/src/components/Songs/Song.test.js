@@ -86,7 +86,7 @@ describe("Song component", () => {
 
         renderComponent();
 
-        const album = await screen.queryByTestId("song-album");
+        const album = screen.queryByTestId("song-album");
         expect(album).not.toBeInTheDocument();
     })
 
@@ -108,4 +108,4 @@ describe("Song component", () => {
         const scaleRating = screen.queryByTestId("scale-rating");
         expect(scaleRating).not.toBeInTheDocument();
     });
-})
+});

@@ -44,7 +44,7 @@ const ArtistList = (props) => {
                 )
             }
         },
-        []
+        [id, dataType]
     )
 
     if (!data){

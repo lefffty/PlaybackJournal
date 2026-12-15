@@ -1,4 +1,4 @@
-import {describe, expect, it, jest, beforeEach} from "@jest/globals";
+import {describe, expect, it, jest} from "@jest/globals";
 import "@testing-library/jest-dom";
 import {render, screen, waitFor} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
@@ -27,21 +27,20 @@ describe("ReviewForm component", () => {
         )
     }
 
-    beforeEach(() => {
-        renderComponent();
-    })
-
     it('should render all form fields correctly', () => {
-        expect(screen.getByTestId("review-title"));
-        expect(screen.getByTestId("review-title-control"));
-        expect(screen.getByTestId("review-type"));
-        expect(screen.getByTestId("review-type-control"));
-        expect(screen.getByTestId("review-text"));
-        expect(screen.getByTestId("review-text-control"));
-        expect(screen.getByTestId("review-submit-btn"));
+        renderComponent();
+        expect(screen.getByTestId("review-title")).toBeInTheDocument();
+        expect(screen.getByTestId("review-title-control")).toBeInTheDocument();
+        expect(screen.getByTestId("review-type")).toBeInTheDocument();
+        expect(screen.getByTestId("review-type-control")).toBeInTheDocument();
+        expect(screen.getByTestId("review-text")).toBeInTheDocument();
+        expect(screen.getByTestId("review-text-control")).toBeInTheDocument();
+        expect(screen.getByTestId("review-submit-btn")).toBeInTheDocument();
     });
 
     it('should correctly send request when submitting form', async () => {
+        renderComponent();
+
         AxiosInstance.post.mockResolvedValueOnce({data: {}});
 
         userEvent.type(screen.getByTestId("review-title-control"), "Text title");

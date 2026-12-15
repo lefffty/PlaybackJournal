@@ -27,4 +27,6 @@ class GenreService {
     }
 }
 
-export default new GenreService();
+const genreService = new GenreService();
+
+export default genreService;

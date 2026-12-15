@@ -12,10 +12,9 @@ const UserList = ({listType, cardTitle}) => {
     const [error, setError] = useState('');
     const token = localStorage.getItem('auth_token');
 
-    const fetchFunction = UserListFunction(listType);
-
     useEffect(
         () => {
+            const fetchFunction = UserListFunction(listType);
             fetchFunction()
             .then(
                 (response) => {
@@ -28,7 +27,7 @@ const UserList = ({listType, cardTitle}) => {
                 }
             )
         },
-        [token]
+        [listType, token]
     )
 
     if (error){
@@ -65,7 +64,7 @@ const UserList = ({listType, cardTitle}) => {
                                 (item) => {
                                     if (listType.includes('reviews')){
                                         return (
-                                            <Review review={item}/>
+                                            <Review key={item.id} review={item}/>
                                         )
                                     } else {
                                         const entity = item[itemKey];
@@ -141,7 +140,7 @@ const UserList = ({listType, cardTitle}) => {
                                                     <span>
                                                         {entity.artists.map(
                                                             (artist, index) => (
-                                                                <React.Fragment>
+                                                                <React.Fragment key={artist.id}>
                                                                     <Link
                                                                         to={`/artists/${artist.id}/`}
                                                                         className="text-muted text-decoration-none"

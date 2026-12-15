@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import moment from 'moment';
 import { Card, Row, Col } from 'react-bootstrap';
 import Alert from 'react-bootstrap/Alert';
@@ -17,22 +17,18 @@ const Profile = (props) => {
 
     useEffect(
         () => {
-            retrieveProfile();
+            UserService.profile(token)
+            .then(
+                (response) => {
+                    setProfile(response.data);
+                }
+            ).catch(
+                e => {
+                    console.log(e.toString());
+                }
+            )
         }, [token]
     );
-
-    const retrieveProfile = () => {
-        UserService.profile(token)
-        .then(
-            (response) => {
-                setProfile(response.data);
-            }
-        ).catch(
-            e => {
-                console.log(e.toString());
-            }
-        )
-    };
 
     return (
         <Container>

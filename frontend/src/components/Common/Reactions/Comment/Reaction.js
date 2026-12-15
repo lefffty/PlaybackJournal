@@ -1,4 +1,3 @@
-import React from "react";
 import { useState } from "react";
 import {Row, Col} from 'react-bootstrap';
 import { FaPlus, FaMinus } from "react-icons/fa";
@@ -15,7 +14,7 @@ const CommentReaction = ({
     const [plusCounter, setPlusCounter] = useState(plusCount);
     const [minusCounter, setMinusCounter] = useState(minusCount);
     const [reaction, setReaction] = useState(initialState);
-    const [error, setError] = useState('');
+    const [, setError] = useState('');
 
     const handleLikeClick = () => {
         const newReaction = reaction === 'plus' ? '' : 'plus';

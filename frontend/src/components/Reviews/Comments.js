@@ -1,6 +1,4 @@
-import React from "react";
-import Container from "react-bootstrap/Container";
-import { Card, Col, Row } from "react-bootstrap";
+import { Card} from "react-bootstrap";
 import { FaRegUser } from "react-icons/fa";
 import moment from "moment";
 

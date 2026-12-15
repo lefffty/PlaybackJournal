@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Card, Col, Row } from "react-bootstrap";
 import Container from "react-bootstrap/Container";
@@ -16,40 +16,30 @@ const ReviewDetail = (props) => {
     const params = useParams();
     const token = localStorage.getItem('auth_token');
     const isAuthenticated = token && token !== '';
-    const albumId = params.albumId;
     const reviewId = params.reviewId;
 
-    const fetchComments = () => {
+    useEffect(
+        () => {
+            ReviewService.fetchComments(reviewId)
+            .then(
+                (response) => {
+                    setComments(response.data);
+                }
+            )
+            ReviewService.fetchReview(reviewId)
+            .then(response => setReview(response.data))
+            .catch(e => setError(e.toString()))
+        },
+        [reviewId]
+    )
+
+    const handleCommentAdded = () => {
         ReviewService.fetchComments(reviewId)
         .then(
             (response) => {
                 setComments(response.data);
             }
         )
-    }
-
-    const fetchReview = () => {
-        ReviewService.fetchReview(reviewId)
-        .then(response => setReview(response.data))
-        .catch(e => setError(e.toString()))
-    }
-
-    useEffect(
-        () => {
-            fetchComments();
-        },
-        [reviewId]
-    )
-
-    useEffect(
-        () => {
-            fetchReview();
-        },
-        [reviewId]
-    )
-
-    const handleCommentAdded = () => {
-        fetchComments();
     }
 
     if (error){

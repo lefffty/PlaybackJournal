@@ -39,16 +39,14 @@ describe("AlbumSongsList Component", () => {
         )
     }
 
-    beforeEach(() => {
-        renderComponent();
-    })
-
     it('should correctly render list of songs title', () => {
+        renderComponent();
         const title = screen.getByTestId("album-songs-list-title");
         expect(title).toHaveTextContent("Список песен:");
     });
 
     it('should correctly render list of songs', () => {
+        renderComponent();
         const songs = screen.getAllByTestId("album-song-list-entry");
         expect(songs.length).toBe(1);
     });

@@ -21,7 +21,7 @@ const CreateEditPlaylist = (props) => {
     const { id } = useParams();
     const isEditMode = !!id;
     const [coverFile, setCoverFile] = useState(null);
-    const [initialCoverUrl, setInitialCoverUrl] = useState('');
+    const [, setInitialCoverUrl] = useState('');
     const [error, setError] = useState('');
     const [songs, setSongs] = useState([]);
     const [query, setQuery] = useState('');

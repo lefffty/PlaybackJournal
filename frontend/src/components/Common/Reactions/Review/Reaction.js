@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import {Row, Col} from 'react-bootstrap';
 import './Reaction.css';
 import {FaThumbsUp, FaThumbsDown} from 'react-icons/fa';
@@ -14,7 +14,7 @@ const ReviewReaction = ({
     const [usefulCounter, setUsefulCounter] = useState(usefulCount);
     const [notUsefulCounter, setNotUsefulCounter] = useState(notUsefulCount);
     const [reaction, setReaction] = useState(initialState);
-    const [error, setError] = useState('');
+    const [, setError] = useState('');
 
     const handleLikeClick = () => {
         const newReaction = reaction === 'useful' ? '' : 'useful';

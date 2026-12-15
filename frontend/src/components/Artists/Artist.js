@@ -50,7 +50,7 @@ const Artist = (props) => {
                 )
             }
         },
-        [id]
+        [id, token]
     )
 
     const onFavouriteClick = (_) => {

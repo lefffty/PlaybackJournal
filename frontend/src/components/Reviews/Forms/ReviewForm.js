@@ -10,7 +10,7 @@ const ReviewForm = ({albumId, onReviewAdded}) => {
         text: false,
         type: false,
     })
-    const [error, setError] = useState("");
+    const [, setError] = useState("");
     const reviewTypes = ['positive', 'negative', 'neutral'];
     const [reviewFormData, setReviewFormData] = useState({
         title: '',

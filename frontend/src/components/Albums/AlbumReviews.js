@@ -1,4 +1,3 @@
-import React from "react";
 import { Card, Row, Col } from "react-bootstrap";
 
 import Review from "../Reviews/Review";
@@ -10,7 +9,7 @@ const AlbumReviews = ({ id, isStatistics, reviewsStatistics, reviews }) => {
     }
 
     return (
-        <Card data-testid="album-reviews">
+        <Card data-testid="album-reviews" className="border-0">
             <Card.Title data-testid="reviews-title" className="mb-3 fs-3">
                 Рецензии слушателей
             </Card.Title>
