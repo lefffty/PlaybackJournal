@@ -4,7 +4,7 @@ import AlbumSongsListEntry from "./AlbumSongsListEntry";
 
 const AlbumSongsList = ({token, album, songsRatings, onSongRatingChange}) => {
     return (
-        <Card className="mb-3 border-0">
+        <Card data-testid="album-songs-list" className="mb-3 border-0">
             <Card.Body>
                 <ListGroup variant="flush">
                     <Card.Title data-testid="album-songs-list-title">

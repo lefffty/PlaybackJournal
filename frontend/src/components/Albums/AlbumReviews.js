@@ -10,7 +10,7 @@ const AlbumReviews = ({ id, isStatistics, reviewsStatistics, reviews }) => {
     }
 
     return (
-        <>
+        <Card data-testid="album-reviews">
             <Card.Title data-testid="reviews-title" className="mb-3 fs-3">
                 Рецензии слушателей
             </Card.Title>
@@ -28,7 +28,7 @@ const AlbumReviews = ({ id, isStatistics, reviewsStatistics, reviews }) => {
                     <ReviewsStats stats={reviewsStatistics} />
                 </Col>
             </Row>
-        </>
+        </Card>
     );
 };
 

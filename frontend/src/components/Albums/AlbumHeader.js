@@ -16,7 +16,7 @@ const AlbumHeader = ({
                          onRatingChange
                      }) => {
     return (
-        <Card className="mb-3 border-0">
+        <Card data-testid="album-header" className="mb-3 border-0">
             <Row className="g-0">
                 <Col md={4} className="d-flex">
                     <Card.Img

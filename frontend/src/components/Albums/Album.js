@@ -189,7 +189,7 @@ const Album = () => {
 
     if (error) {
         return (
-            <Alert>
+            <Alert data-testid="album-error">
                 <Alert.Heading>
                     Error: {error}
                 </Alert.Heading>
@@ -199,13 +199,13 @@ const Album = () => {
 
     if (!album) {
         return (
-            <Spinner animation={"grow"} variant={"primary"}/>
+            <Spinner data-testid="album-spinner" animation={"grow"} variant={"primary"}/>
         )
     }
 
     return (
         <div>
-            <Container>
+            <Container data-testid="album">
                 <AlbumHeader
                     isAuthenticated={isAuthenticated}
                     album={album}

@@ -58,8 +58,8 @@ const ReviewForm = ({albumId, onReviewAdded}) => {
     }
 
     return (
-        <Container>
-            <Card className="mx-auto" style={{maxWidth: '500px'}}>
+        <Container data-testid="review-form">
+            <Card data-testid="review-form-card" className="mx-auto" style={{maxWidth: '500px'}}>
                 <Card.Body>
                     <Card.Title data-testid="review-form-title" className="fs-3">
                         Написать рецензию
