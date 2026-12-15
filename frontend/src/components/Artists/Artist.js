@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Card, Col, Row, Container } from "react-bootstrap";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { Container } from "react-bootstrap";
 
 import '../Albums/Album.css';
 import './Lists/ArtistList.css';
 
-import HeartIcon from "../Common/HeartIcon/HeartIcon";
-
 import ItemGrid from "../Common/ItemGrids/ItemGrid";
 import ArtistService from '../../services/ArtistService';
+import ArtistItem from "./ArtistItem";
 
 const Artist = (props) => {
     const [artist, setArtist] = useState(null);
@@ -85,53 +84,12 @@ const Artist = (props) => {
     return (
         <div>
             <Container>
-                <Card className="mb-3 border-0">
-                    <Row className="g-0">
-                        <Col md={4}>
-                            <Card.Img
-                                src={artist.avatar}
-                            />
-                        </Col>
-                        <Col md={8}>
-                            <Card.Body>
-                                <Row>
-                                    <Col md={11} className="mb-3">
-                                        <Card.Title className="fs-1">
-                                            {artist.username}
-                                        </Card.Title>
-                                        <Card.Text>
-                                            {artist.description}
-                                        </Card.Text>
-                                        <Card.Text className="fs-4">
-                                            <span><b>Жанры</b>: </span>
-                                            <span>
-                                                {artist.genres.map(
-                                                    (genre, index) => (
-                                                        <React.Fragment>
-                                                            <Link to={`/genres/${genre.id}/`} className="text-decoration-none">
-                                                                {genre.name}
-                                                            </Link>
-                                                            {index < artist.genres.length - 1 && ', '}
-                                                        </React.Fragment>
-                                                    )
-                                                )}
-                                            </span>
-                                        </Card.Text>
-                                    </Col>
-                                    <Col md={1}>
-                                        <Row>
-                                            {isAuthenticated && (                                            
-                                                <>
-                                                    <HeartIcon initialValue={userArtistData.favourite} onClick={onFavouriteClick}/>
-                                                </>
-                                            )}
-                                        </Row>
-                                    </Col>
-                                </Row>
-                            </Card.Body>
-                        </Col>
-                    </Row>
-                </Card>
+                <ArtistItem
+                    artist={artist}
+                    isAuthenticated={isAuthenticated}
+                    onFavouriteClick={onFavouriteClick}
+                    userArtistData={userArtistData}
+                />
                 <ItemGrid
                     itemId={artist.id}
                     items={artist.albums}
