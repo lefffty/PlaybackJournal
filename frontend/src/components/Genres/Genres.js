@@ -1,8 +1,8 @@
-import { Card, Container, Alert, Spinner } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Container, Alert, Spinner } from "react-bootstrap";
 
 import Pagination from "../Common/Pagination/Pagination";
 import GenreService from "../../services/GenreService";
+import GenreListItem from "./GenreListItem";
 import { usePaginatedFetch } from "../../hooks/usePaginatedFetch";
 import "./Genre.css";
 
@@ -52,19 +52,7 @@ const Genres = () => {
         <Container>
             <Pagination {...paginationProps} />
             {genres.map((genre) => (
-                <Card key={genre.id} className="w-75 mb-3 mx-auto border-0 genre-card">
-                    <Card.Body>
-                        <Card.Title>
-                            <Link
-                                to={`/genres/${genre.id}/`}
-                                className="text-decoration-none"
-                            >
-                                {genre.name}
-                            </Link>
-                        </Card.Title>
-                        <Card.Text>{genre.description}</Card.Text>
-                    </Card.Body>
-                </Card>
+                <GenreListItem genre={genre}/>
             ))}
             <Pagination {...paginationProps} />
         </Container>
