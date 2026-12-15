@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 import Album from "./Album";
 import AlbumService from "../../services/AlbumService";
-// import SongService from "../../services/Song";
 
 
 jest.mock("../../services/AlbumService", () => ({
@@ -579,7 +578,9 @@ describe("Album component", () => {
   };
 
   beforeEach(() => {
-    AlbumService.readAlbum.mockResolvedValue({ data: mockAlbumDataResponse });
+    AlbumService.readAlbum.mockResolvedValue({ 
+      data: mockAlbumDataResponse
+    });
     AlbumService.fetchReviews.mockResolvedValue({
       data: mockAlbumReviewsResponse,
     });

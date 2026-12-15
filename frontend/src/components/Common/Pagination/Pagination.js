@@ -1,4 +1,3 @@
-import React from "react";
 import { ButtonGroup, Button } from "react-bootstrap";
 
 const Pagination = ({
@@ -30,7 +29,7 @@ const Pagination = ({
     }
 
     return (
-        <div className="justify-content-center d-flex mb-3">
+        <div data-testid="pagination" className="justify-content-center d-flex mb-3">
             <ButtonGroup>
                 {minPage !== (currentPage - 1) && minPage !== currentPage ? (
                     <>
