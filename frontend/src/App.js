@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./index.css";
+import "./App.css";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { Alert } from "react-bootstrap";
 
@@ -91,7 +93,7 @@ function App() {
   return (
     <div className="App">
       <Navigation user={user} logout={logout} />
-      <div className="container mt-4">
+      <main className="app-main">
         {error && (
           <Alert
             variant="danger"
@@ -219,14 +221,14 @@ function App() {
             element={<UserList listType={"reviews"} cardTitle={"Рецензии"} />}
           ></Route>
         </Routes>
-      </div>
-      <footer className="text-center text-lg-start bg-light text-muted mt-4">
-        <div className="text-center p-4">
-          Author:{" "}
+      </main>
+      <footer className="app-footer">
+        <div>
+          <span>Made for music lovers</span>
           <a
             target="_blank"
             href="https://github.com/lefffty"
-            className="text-reset fw-bold text-decoration-none"
+            className="app-footer-link"
             rel="noreferrer"
           >
             lefffty

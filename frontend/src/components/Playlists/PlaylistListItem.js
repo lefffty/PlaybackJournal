@@ -1,47 +1,46 @@
 import { Card, Col, Row } from "react-bootstrap"
 import { Link } from "react-router-dom"
+import "../Common/ContentListItem.css"
 
 const PlaylistListItem = ({playlist}) => {
     return (
         <Card
             key={playlist.id}
-            className="w-75 mb-3 mx-auto playlist-card border-0"
+            className="content-list-card playlist-list-card mb-3 mx-auto playlist-card"
             data-testid="playlist-list-item"
         >
-            <Row className="g-0">
-                <Col md={4}>
+            <Row className="g-0 align-items-stretch">
+                <Col xs={12} md={4}>
                     <Card.Img
                         src={playlist.cover}
-                        style={{
-                            aspectRatio: "1 / 1",
-                            objectFit: "cover",
-                        }}
+                        alt={`${playlist.name} playlist cover`}
+                        className="playlist-list-cover"
                         data-testid="playlist-list-item-cover"
                     />
                 </Col>
-                <Col md={8}>
-                    <Card.Body>
+                <Col xs={12} md={8}>
+                    <Card.Body className="playlist-list-body">
                         <Link
                             to={`/playlists/${playlist.id}/`}
                             className="text-decoration-none"
                         >
-                            <Card.Title className="fs-2" data-testid="playlist-list-item-name">
+                            <Card.Title className="playlist-list-title" data-testid="playlist-list-item-name">
                                 {playlist.name}
                             </Card.Title>
                         </Link>
-                        <Card.Text>
-                            <span className="text-muted fs-4">
+                        <Card.Text className="playlist-list-meta">
+                            <span className="playlist-list-label">
                                 Автор:{" "}
                             </span>
-                            <span className="fs-4" data-testid="playlist-list-item-username">
+                            <span data-testid="playlist-list-item-username">
                                 <b>@{playlist.author.username}</b>
                             </span>
                         </Card.Text>
-                        <Card.Text>
-                            <span className="text-muted fs-4">
+                        <Card.Text className="playlist-list-meta">
+                            <span className="playlist-list-label">
                                 Описание:{" "}
                             </span>
-                            <span className="fs-4" data-testid="playlist-list-item-description">
+                            <span data-testid="playlist-list-item-description">
                                 {playlist.description}
                             </span>
                         </Card.Text>

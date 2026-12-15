@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Container from 'react-bootstrap/Container';
-import Form from 'react-bootstrap/Form';
-import Button from 'react-bootstrap/Button';
+import { Link } from "react-router-dom";
+import { Button, Card, Container, Form } from "react-bootstrap";
+import { FaCompactDisc, FaSignInAlt } from "react-icons/fa";
+import "./AccountPages.css";
 
-const Login = props => {
+const Login = (props) => {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -20,39 +21,57 @@ const Login = props => {
     }
 
     const login = () => {
-        props.login({email: email, password: password});            
+        props.login({ email, password });
         navigate("/albums");
     }
 
     return (
-        <Container>
-            <Form>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Email
-                    </Form.Label>
-                    <Form.Control
-                    type="email"
-                    placeholder="Enter email"
-                    value={email}
-                    onChange={onEmailChange}
-                    />
-                </Form.Group>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Password
-                    </Form.Label>
-                    <Form.Control
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={onPasswordChange}
-                    />
-                </Form.Group>
-            </Form>
-            <Button variant="primary" onClick={login}>
-                Login
-            </Button>
+        <Container className="auth-page">
+            <Card className="auth-card">
+                <Card.Body className="auth-card-body">
+                    <header className="auth-card-heading">
+                        <span className="auth-icon" aria-hidden="true">
+                            <FaCompactDisc />
+                        </span>
+                        <span className="auth-eyebrow">WELCOME BACK</span>
+                        <h1 className="auth-title">Sign in to your account</h1>
+                        <p className="auth-description">
+                            Pick up where your music journey left off.
+                        </p>
+                    </header>
+                    <Form className="auth-form">
+                        <Form.Group className="mb-3" controlId="login-email">
+                            <Form.Label>Email</Form.Label>
+                            <Form.Control
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                placeholder="Enter email"
+                                value={email}
+                                onChange={onEmailChange}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="login-password">
+                            <Form.Label>Password</Form.Label>
+                            <Form.Control
+                                type="password"
+                                name="password"
+                                autoComplete="current-password"
+                                placeholder="Enter password"
+                                value={password}
+                                onChange={onPasswordChange}
+                            />
+                        </Form.Group>
+                    </Form>
+                    <Button className="auth-submit" onClick={login}>
+                        <FaSignInAlt aria-hidden="true" />
+                        Login
+                    </Button>
+                    <p className="auth-footer">
+                        New to PlaybackJournal? <Link to="/signup/">Create an account</Link>
+                    </p>
+                </Card.Body>
+            </Card>
         </Container>
     );
 }

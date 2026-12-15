@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import Container from 'react-bootstrap/Container';
-import Button from 'react-bootstrap/Button';
-import Form from 'react-bootstrap/Form';
-import { useNavigate } from "react-router-dom";
+import { Button, Card, Container, Form } from "react-bootstrap";
+import { Link, useNavigate } from "react-router-dom";
+import { FaUserPlus } from "react-icons/fa";
+import "./AccountPages.css";
 
 
-const SignUp = props => {
+const SignUp = (props) => {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [firstName, setFirstName] = useState('');
@@ -50,67 +50,85 @@ const SignUp = props => {
     }
 
     return (
-        <Container>
-            <Form>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Email
-                    </Form.Label>
-                    <Form.Control
-                        type="email"
-                        value={email}
-                        placeholder="Enter email"
-                        onChange={onEmailChange}
-                    />
-                </Form.Group>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        First name
-                    </Form.Label>
-                    <Form.Control
-                        type="text"
-                        value={firstName}
-                        placeholder="Enter first name"
-                        onChange={onFirstNameChange}
-                    />
-                </Form.Group>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Last name
-                    </Form.Label>
-                    <Form.Control
-                        type="text"
-                        value={lastName}
-                        placeholder="Enter last name"
-                        onChange={onLastNameChange}
-                    />
-                </Form.Group>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Username
-                    </Form.Label>
-                    <Form.Control
-                        type="text"
-                        value={username}
-                        placeholder="Enter username"
-                        onChange={onUsernameChange}
-                    />
-                </Form.Group>
-                <Form.Group className="mb-3">
-                    <Form.Label>
-                        Password
-                    </Form.Label>
-                    <Form.Control
-                        type="password"
-                        value={password}
-                        placeholder="Enter password"
-                        onChange={onPasswordChange}
-                    />
-                </Form.Group>
-            </Form>
-            <Button variant="primary" onClick={signup}>
-                Sign up
-            </Button>
+        <Container className="auth-page">
+            <Card className="auth-card">
+                <Card.Body className="auth-card-body">
+                    <header className="auth-card-heading">
+                        <span className="auth-icon" aria-hidden="true">
+                            <FaUserPlus />
+                        </span>
+                        <span className="auth-eyebrow">JOIN THE COMMUNITY</span>
+                        <h1 className="auth-title">Create your account</h1>
+                        <p className="auth-description">
+                            Keep track of the music that stays with you.
+                        </p>
+                    </header>
+                    <Form className="auth-form">
+                        <Form.Group className="mb-3" controlId="signup-email">
+                            <Form.Label>Email</Form.Label>
+                            <Form.Control
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                value={email}
+                                placeholder="Enter email"
+                                onChange={onEmailChange}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="signup-first-name">
+                            <Form.Label>First name</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="first_name"
+                                autoComplete="given-name"
+                                value={firstName}
+                                placeholder="Enter first name"
+                                onChange={onFirstNameChange}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="signup-last-name">
+                            <Form.Label>Last name</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="last_name"
+                                autoComplete="family-name"
+                                value={lastName}
+                                placeholder="Enter last name"
+                                onChange={onLastNameChange}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="signup-username">
+                            <Form.Label>Username</Form.Label>
+                            <Form.Control
+                                type="text"
+                                name="username"
+                                autoComplete="username"
+                                value={username}
+                                placeholder="Enter username"
+                                onChange={onUsernameChange}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="signup-password">
+                            <Form.Label>Password</Form.Label>
+                            <Form.Control
+                                type="password"
+                                name="password"
+                                autoComplete="new-password"
+                                value={password}
+                                placeholder="Enter password"
+                                onChange={onPasswordChange}
+                            />
+                        </Form.Group>
+                    </Form>
+                    <Button className="auth-submit" onClick={signup}>
+                        <FaUserPlus aria-hidden="true" />
+                        Sign up
+                    </Button>
+                    <p className="auth-footer">
+                        Already have an account? <Link to="/login/">Log in</Link>
+                    </p>
+                </Card.Body>
+            </Card>
         </Container>
     );
 };

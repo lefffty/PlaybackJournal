@@ -4,8 +4,11 @@ import ProfileListLink from "./ProfileListLink";
 
 const ProfileLinksGroup = ({ groupHeader, cardsTexts, links, mds }) => {
     return (
-        <Row className="g-0" data-testid="profile-links-group">
-            <Card.Header data-testid="profile-links-group-header">
+        <Row className="profile-links-group g-2" data-testid="profile-links-group">
+            <Card.Header
+                className="profile-links-group-header"
+                data-testid="profile-links-group-header"
+            >
                 {groupHeader}
             </Card.Header>
             {links.map((link, index) => (

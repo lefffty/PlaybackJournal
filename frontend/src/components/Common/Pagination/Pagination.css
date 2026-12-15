@@ -1,0 +1,91 @@
+.library-pagination-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1.5rem;
+}
+
+.library-pagination {
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.library-pagination .page-item {
+  display: flex;
+}
+
+.library-pagination .page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 42px;
+  height: 42px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(51, 61, 88, 0.1);
+  border-radius: 12px;
+  color: #525c74;
+  background: rgba(255, 255, 255, 0.68);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(32, 38, 54, 0.035);
+  transition: color 160ms ease, background-color 160ms ease,
+    border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.library-pagination .page-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(101, 117, 220, 0.3);
+  color: #4b5bc0;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(32, 38, 54, 0.08);
+}
+
+.library-pagination .page-link:focus-visible {
+  z-index: 1;
+  outline: 3px solid rgba(101, 117, 220, 0.3);
+  outline-offset: 2px;
+}
+
+.library-pagination .page-item.active .page-link {
+  border-color: #5f70d5;
+  color: #fff;
+  background: #5f70d5;
+  box-shadow: 0 5px 14px rgba(95, 112, 213, 0.24);
+}
+
+.library-pagination .pagination-neighbor > span:first-child,
+.library-pagination .pagination-neighbor > span:last-child {
+  font-size: 1.15rem;
+  line-height: 0.8;
+}
+
+.library-pagination .pagination-edge {
+  min-width: 78px;
+}
+
+.pagination-edge-icon {
+  color: #8992a7;
+  font-size: 1rem;
+}
+
+@media (max-width: 420px) {
+  .library-pagination {
+    gap: 0.25rem;
+  }
+
+  .library-pagination .page-link {
+    min-width: 38px;
+    height: 38px;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .library-pagination .pagination-edge {
+    min-width: 42px;
+  }
+
+  .pagination-edge-label {
+    display: none;
+  }
+}

@@ -3,6 +3,7 @@ import moment from "moment";
 import { Card, Row, Col, Alert, Spinner, Container, Button } from "react-bootstrap";
 import { FaUser, FaAt, FaCalendarAlt, FaEnvelope } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import "../AccountPages.css";
 
 import ProfileLinksGroup from "./ProfileLinksGroup";
 import UserService from "../../../services/UserService";
@@ -45,7 +46,7 @@ const Profile = () => {
 
     if (!isAuthenticated) {
         return (
-            <Container>
+            <Container className="profile-page">
                 <Alert variant="warning" data-testid="profile-unauthorized">
                     You are not logged in. Please <Link to="/login/">login</Link>.
                 </Alert>
@@ -55,7 +56,7 @@ const Profile = () => {
 
     if (error) {
         return (
-            <Container>
+            <Container className="profile-page">
                 <Alert data-testid="profile-error">
                     <Alert.Heading>Error: {error}</Alert.Heading>
                 </Alert>
@@ -65,7 +66,7 @@ const Profile = () => {
 
     if (loading || !profile) {
         return (
-            <Container>
+            <Container className="profile-page">
                 <Spinner
                     data-testid="profile-spinner"
                     animation="grow"
@@ -76,39 +77,47 @@ const Profile = () => {
     }
 
     return (
-        <Container data-testid="profile">
+        <Container data-testid="profile" className="profile-page">
+            <header className="profile-page-heading">
+                <span className="profile-page-eyebrow">YOUR MUSIC SPACE</span>
+                <h1 className="profile-page-title">Your profile</h1>
+            </header>
             <Card
                 data-testid="profile-card"
-                className="mx-auto mb-3 border-0"
-                style={{ maxWidth: "900px" }}
+                className="profile-summary-card mb-4"
             >
                 <Row className="g-0">
-                    <Col md={4}>
+                    <Col xs={12} md={4} className="profile-avatar-column">
                         <Card.Img
                             data-testid="profile-avatar"
                             src={`${MEDIA_BASE_URL}${profile.avatar}`}
-                            style={{ width: "100%", height: "auto", objectFit: "cover" }}
+                            alt={`${profile.username} profile`}
+                            className="profile-avatar"
                         />
                     </Col>
                     <Col md={8}>
-                        <Card.Body>
-                            <Card.Title className="fs-2" data-testid="profile-full-name">
-                                <FaUser className="me-2 fs-1" />{" "}
+                        <Card.Body className="profile-summary-body">
+                            <Card.Title className="profile-name" data-testid="profile-full-name">
+                                <FaUser className="profile-meta-icon me-2" aria-hidden="true" />
                                 {profile.first_name} {profile.last_name}
                             </Card.Title>
-                            <Card.Text className="fs-4" data-testid="profile-username">
-                                <FaAt className="me-2 fs-1" /> {profile.username}
+                            <Card.Text className="profile-meta-row" data-testid="profile-username">
+                                <FaAt className="profile-meta-icon" aria-hidden="true" />
+                                <span>{profile.username}</span>
                             </Card.Text>
-                            <Card.Text className="fs-4" data-testid="profile-email">
-                                <FaEnvelope className="me-2 fs-1" /> {profile.email}
+                            <Card.Text className="profile-meta-row" data-testid="profile-email">
+                                <FaEnvelope className="profile-meta-icon" aria-hidden="true" />
+                                <span>{profile.email}</span>
                             </Card.Text>
-                            <Card.Text className="fs-4" data-testid="profile-registration-date">
-                                <FaCalendarAlt className="me-2 fs-1" />{" "}
-                                {moment(profile.registration_date).format("Do MMMM YYYY")}
+                            <Card.Text className="profile-meta-row" data-testid="profile-registration-date">
+                                <FaCalendarAlt className="profile-meta-icon" aria-hidden="true" />
+                                <span>
+                                    Joined {moment(profile.registration_date).format("Do MMMM YYYY")}
+                                </span>
                             </Card.Text>
-                            <Row className="mt-4">
-                                <Col xs={6} className="d-flex justify-content-center">
-                                    <Link to="/profile/password/">
+                            <Row className="profile-actions g-2">
+                                <Col xs={12} sm={6}>
+                                    <Link className="profile-action-link" to="/profile/password/">
                                         <Button
                                             variant="primary"
                                             data-testid="profile-change-password-btn"
@@ -117,8 +126,11 @@ const Profile = () => {
                                         </Button>
                                     </Link>
                                 </Col>
-                                <Col xs={6} className="d-flex justify-content-center">
-                                    <Link to="/profile/avatar/">
+                                <Col xs={12} sm={6}>
+                                    <Link
+                                        className="profile-action-link profile-action-link-secondary"
+                                        to="/profile/avatar/"
+                                    >
                                         <Button
                                             variant="secondary"
                                             data-testid="profile-change-avatar-btn"
@@ -134,9 +146,12 @@ const Profile = () => {
             </Card>
             <Card
                 data-testid="profile-links-card"
-                className="mx-auto border-0"
-                style={{ maxWidth: "900px" }}
+                className="profile-collections-card"
             >
+                <div className="profile-collections-heading">
+                    <span className="profile-collections-eyebrow">YOUR LIBRARY</span>
+                    <h2 className="profile-collections-title">Your collections</h2>
+                </div>
                 <ProfileLinksGroup
                     groupHeader="Альбомы"
                     cardsTexts={["Любимые", "Оценки", "Прослушанные", "Буду слушать"]}

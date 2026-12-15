@@ -4,12 +4,12 @@ import AlbumSongsListEntry from "./AlbumSongsListEntry";
 
 const AlbumSongsList = ({token, album, songsRatings, onSongRatingChange}) => {
     return (
-        <Card data-testid="album-songs-list" className="mb-3 border-0">
+        <Card data-testid="album-songs-list" className="album-detail-section album-tracklist mb-4">
             <Card.Body>
+                <Card.Title data-testid="album-songs-list-title" className="album-section-title">
+                    Список песен:
+                </Card.Title>
                 <ListGroup variant="flush">
-                    <Card.Title data-testid="album-songs-list-title">
-                        Список песен:
-                    </Card.Title>
                     {album.songs.map(
                         (song, index) => (
                             <ListGroup.Item key={song.id} className="px-0">

@@ -9,24 +9,26 @@ const AlbumReviews = ({ id, isStatistics, reviewsStatistics, reviews }) => {
     }
 
     return (
-        <Card data-testid="album-reviews" className="border-0">
-            <Card.Title data-testid="reviews-title" className="mb-3 fs-3">
-                Рецензии слушателей
-            </Card.Title>
-            <Row className="g-0">
-                <Col md={8} className="pe-3">
-                    {reviews.map((review) => (
-                        <Review
-                            key={review.id}
-                            review={review}
-                            albumId={id}
-                        />
-                    ))}
-                </Col>
-                <Col md={4} className="statistics-block" style={{ top: "20px" }}>
-                    <ReviewsStats stats={reviewsStatistics} />
-                </Col>
-            </Row>
+        <Card data-testid="album-reviews" className="album-detail-section mb-4">
+            <Card.Body>
+                <Card.Title data-testid="reviews-title" className="album-section-title">
+                    Рецензии слушателей
+                </Card.Title>
+                <Row className="g-3">
+                    <Col md={8}>
+                        {reviews.map((review) => (
+                            <Review
+                                key={review.id}
+                                review={review}
+                                albumId={id}
+                            />
+                        ))}
+                    </Col>
+                    <Col md={4} className="statistics-block">
+                        <ReviewsStats stats={reviewsStatistics} />
+                    </Col>
+                </Row>
+            </Card.Body>
         </Card>
     );
 };

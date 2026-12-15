@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaStar, FaTrash } from "react-icons/fa";
 
 import './ScaleRating.css';

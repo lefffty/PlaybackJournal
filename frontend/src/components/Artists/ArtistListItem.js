@@ -1,26 +1,23 @@
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import "../Common/ContentListItem.css";
 
 const ArtistListItem = ({ artist }) => {
   return (
     <Card
       data-testid="artist-list-item"
-      style={{ maxWidth: "50%", maxHeight: "100%" }}
-      className="mx-auto border-0 artist-card"
+      className="content-list-card artist-list-card artist-card"
     >
       <Link to={`/artists/${artist.id}/`}>
         <Card.Img
           data-testid="artist-list-item-cover"
           src={artist.avatar}
-          className="img-fluid"
-          style={{
-            maxHeight: "50%",
-            maxWidth: "100%",
-          }}
+          alt={`${artist.username} artist portrait`}
+          className="img-fluid artist-list-cover"
         />
       </Link>
       <Card.Body>
-        <Card.Title className="text-center">
+        <Card.Title className="text-center artist-list-title">
           <Link
             to={`/artists/${artist.id}/`}
             className="text-decoration-none"

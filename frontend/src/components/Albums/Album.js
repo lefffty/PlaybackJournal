@@ -9,6 +9,7 @@ import ReviewForm from "../Reviews/Forms/ReviewForm";
 import AlbumHeader from "./AlbumHeader";
 import AlbumSongsList from "./AlbumSongsList";
 import AlbumReviews from "./AlbumReviews";
+import "./Album.css";
 
 import AlbumService from "../../services/AlbumService";
 import SongService from "../../services/SongService";
@@ -173,7 +174,7 @@ const Album = () => {
 
     return (
         <div>
-            <Container data-testid="album">
+            <Container data-testid="album" className="album-detail-page">
                 <AlbumHeader
                     isAuthenticated={isAuthenticated}
                     album={album}
@@ -196,7 +197,7 @@ const Album = () => {
                     reviewsStatistics={reviewsStatistics}
                 />
                 {isAuthenticated && (
-                    <div className="mt-3 w-50">
+                    <div className="album-review-form mt-3">
                         <ReviewForm albumId={id} onReviewAdded={handleReviewAdded}/>
                     </div>
                 )}
