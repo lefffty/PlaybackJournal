@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 const ArtistListItem = ({ artist }) => {
   return (
     <Card
+      data-testid="artist-list-item"
       style={{ maxWidth: "50%", maxHeight: "100%" }}
       className="mx-auto border-0 artist-card"
     >
