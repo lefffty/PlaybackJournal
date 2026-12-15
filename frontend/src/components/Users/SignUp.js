@@ -101,7 +101,7 @@ const SignUp = props => {
                         Password
                     </Form.Label>
                     <Form.Control
-                        type="text"
+                        type="password"
                         value={password}
                         placeholder="Enter password"
                         onChange={onPasswordChange}
