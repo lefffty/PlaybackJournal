@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
 import { useParams, } from "react-router-dom";
-import { Card, Row, Col } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 
 import GenreService from "../../services/GenreService";
 import './Genre.css';
 
 import ItemGrid from "../Common/ItemGrids/ItemGrid";
-import HeartIcon from "../Common/HeartIcon/HeartIcon";
+import GenreItem from "./GenreItem";
 
 const Genre = (props) => {
     const {id} = useParams();
@@ -82,37 +82,12 @@ const Genre = (props) => {
             <Container>
                 <Card className="mb-3 border-0">
                     <Card.Body>
-                        <Row md={2}>
-                            <Col md={9}>
-                                <Card.Title className="fs-2">
-                                    {genre.name}
-                                </Card.Title>
-                                <Card.Text className="fs-4">
-                                    {genre.description != null && genre.description !== ''
-                                        ? (
-                                            <>
-                                                {genre.description}
-                                            </>
-                                        )
-                                        : (
-                                            <>
-                                                <div className="ms-3">
-                                                    Описания пока нет
-                                                </div>
-                                            </>
-                                        )
-                                    }
-                                </Card.Text>
-                            </Col>
-                            <Col md={2}>
-                                {isAuthenticated && (
-                                        <>
-                                            <HeartIcon initialValue={userGenreData.favourite} onClick={onFavouriteClick}/>
-                                        </>
-                                    )
-                                }
-                            </Col>
-                        </Row>
+                        <GenreItem
+                            genre={genre}
+                            isAuthenticated={isAuthenticated}
+                            onFavouriteClick={onFavouriteClick}
+                            userGenreData={userGenreData}
+                        />
                         <ItemGrid
                             itemId={genre.id}
                             urlPathName={"genre"}
