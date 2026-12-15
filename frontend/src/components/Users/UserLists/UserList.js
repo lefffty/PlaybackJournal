@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { Alert, Card, Container, Row, Spinner } from "react-bootstrap";
+import { Alert, Card, Row, Spinner } from "react-bootstrap";
+import {
+    FaHeart,
+    FaHeadphones,
+    FaStar,
+    FaBookmark,
+    FaCommentDots,
+    FaListUl,
+} from "react-icons/fa";
 
 import "./UserList.css";
 import Review from "../../Reviews/Review";
@@ -45,6 +53,28 @@ const LIST_TYPE_CONFIG = {
     favouritePlaylists: PLAYLIST_CONFIG,
     ratedPlaylists: PLAYLIST_CONFIG,
     reviews: { isReviews: true },
+};
+
+const ICON_BY_TYPE = {
+    favouriteAlbums: FaHeart,
+    listenedAlbums: FaHeadphones,
+    ratedAlbums: FaStar,
+    wishlistAlbums: FaBookmark,
+    favouriteArtists: FaHeart,
+    favouritePlaylists: FaHeart,
+    ratedPlaylists: FaStar,
+    reviews: FaCommentDots,
+};
+
+const EMPTY_TEXT_BY_TYPE = {
+    favouriteAlbums: "Нет любимых альбомов",
+    listenedAlbums: "Вы ещё ничего не прослушали",
+    ratedAlbums: "Вы ещё не оценили ни один альбом",
+    wishlistAlbums: "Список «Буду слушать» пуст",
+    favouriteArtists: "Нет любимых исполнителей",
+    favouritePlaylists: "Нет любимых плейлистов",
+    ratedPlaylists: "Вы ещё не оценили ни один плейлист",
+    reviews: "Рецензий пока нет",
 };
 
 const UserList = ({ listType, cardTitle }) => {
@@ -110,40 +140,66 @@ const UserList = ({ listType, cardTitle }) => {
     if (!config) return null;
 
     const isReviews = Boolean(config.isReviews);
+    const isEmpty = data.length === 0;
+    const Icon = ICON_BY_TYPE[listType] || FaListUl;
+    const emptyText = EMPTY_TEXT_BY_TYPE[listType] || "Здесь пока ничего нет";
 
     return (
-        <div data-testid="user-list">
-            <Container>
-                <Card className="mb-3 border-0">
-                    <Card.Body>
-                        <Card.Title
-                            className="fs-1 ms-2 mt-3"
-                            data-testid="user-list-title"
-                        >
-                            {cardTitle}
-                        </Card.Title>
-                        <Row
-                            className="g-0 ms-2 mt-4"
-                            style={{ rowGap: "10px", gap: "90px" }}
-                        >
-                            {data.map((item) => {
-                                if (isReviews) {
-                                    return <Review key={item.id} review={item} />;
-                                }
-                                const entity = item[config.itemKey];
-                                return (
-                                    <UserListItem
-                                        key={entity.id}
-                                        item={item}
-                                        entity={entity}
-                                        config={config}
-                                    />
-                                );
-                            })}
-                        </Row>
+        <div data-testid="user-list" className="user-list">
+            <div className="user-list__container">
+                <Card className="user-list__card">
+                    <Card.Body className="user-list__body">
+                        <header className="user-list__header">
+                            <span className="user-list__icon">
+                                <Icon />
+                            </span>
+                            <h1
+                                className="user-list__title"
+                                data-testid="user-list-title"
+                            >
+                                {cardTitle}
+                            </h1>
+                            {!isEmpty && (
+                                <span className="user-list__count">
+                                    {data.length}
+                                </span>
+                            )}
+                        </header>
+
+                        {isEmpty ? (
+                            <div
+                                className="user-list__empty"
+                                data-testid="user-list-empty"
+                            >
+                                <Icon className="user-list__empty-icon" />
+                                <p className="user-list__empty-text">
+                                    {emptyText}
+                                </p>
+                            </div>
+                        ) : isReviews ? (
+                            <Row className="g-3">
+                                {data.map((item) => (
+                                    <Review key={item.id} review={item} />
+                                ))}
+                            </Row>
+                        ) : (
+                            <div className="user-list__grid">
+                                {data.map((item) => {
+                                    const entity = item[config.itemKey];
+                                    return (
+                                        <UserListItem
+                                            key={entity.id}
+                                            item={item}
+                                            entity={entity}
+                                            config={config}
+                                        />
+                                    );
+                                })}
+                            </div>
+                        )}
                     </Card.Body>
                 </Card>
-            </Container>
+            </div>
         </div>
     );
 };

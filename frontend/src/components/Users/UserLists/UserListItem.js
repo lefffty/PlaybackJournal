@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { Card, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import moment from "moment";
 
@@ -20,83 +19,69 @@ const UserListItem = ({ item, entity, config }) => {
     const imageSrc = `${MEDIA_BASE_URL}${entity[imageKey]}`;
 
     return (
-        <Col
-            className="p-0 flex-shrink-0 flex-grow-0"
-            data-testid="user-list-item"
-        >
-            <div style={{ position: "relative", width: "240px", height: "240px" }}>
-                <Link to={linkPath}>
-                    <Card.Img
+        <div className="user-list-item" data-testid="user-list-item">
+            <div className="user-list-item__cover-wrap">
+                <Link to={linkPath} className="user-list-item__cover-link">
+                    <img
                         data-testid="user-list-item-image"
                         src={imageSrc}
-                        style={{
-                            borderRadius: imageBorderRadius,
-                            width: "240px",
-                            height: "240px",
-                            objectFit: "cover",
-                        }}
-                        className="album-cover"
+                        alt={entity[nameKey]}
+                        className="user-list-item__image"
+                        style={{ borderRadius: imageBorderRadius }}
                     />
                 </Link>
                 {"rating" in item && (
                     <div
+                        className="user-list-item__rating"
                         data-testid="user-list-item-rating"
-                        style={{
-                            position: "absolute",
-                            top: "10px",
-                            right: "10px",
-                            width: "40px",
-                            height: "40px",
-                            borderRadius: "50%",
-                            backgroundColor: "#f5efe0",
-                            color: "#000",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontWeight: "bold",
-                            fontSize: "1.2rem",
-                            boxShadow: "0 2px 4px rgba(0,0,0,0.3)",
-                            zIndex: 10,
-                        }}
                     >
                         {item.rating}
                     </div>
                 )}
             </div>
-            <Link
-                to={linkPath}
-                className="text-decoration-none fs-4 d-block"
-                style={{ color: "black", width: "240px" }}
+
+            <div
+                className="user-list-item__body"
+                style={{ textAlign: alignText }}
             >
-                <Card.Text
-                    className="album-title"
-                    style={{ textAlign: alignText }}
-                    data-testid="user-list-item-name"
-                >
-                    {entity[nameKey]}
-                </Card.Text>
-            </Link>
-            {showArtists && Array.isArray(entity.artists) && (
-                <span data-testid="user-list-item-artists">
-                    {entity.artists.map((artist, index) => (
-                        <Fragment key={artist.id}>
-                            <Link
-                                to={`/artists/${artist.id}/`}
-                                className="text-muted text-decoration-none"
-                            >
-                                {artist.username}
-                            </Link>
-                            {index < entity.artists.length - 1 && ", "}
-                        </Fragment>
-                    ))}
-                </span>
-            )}
-            {showYear && entity.publication_date && (
-                <div data-testid="user-list-item-year">
-                    {moment(entity.publication_date).format("YYYY")}
-                </div>
-            )}
-        </Col>
+                <Link to={linkPath} className="user-list-item__name-link">
+                    <span
+                        className="user-list-item__name"
+                        data-testid="user-list-item-name"
+                    >
+                        {entity[nameKey]}
+                    </span>
+                </Link>
+
+                {showArtists && Array.isArray(entity.artists) && (
+                    <div
+                        className="user-list-item__artists"
+                        data-testid="user-list-item-artists"
+                    >
+                        {entity.artists.map((artist, index) => (
+                            <Fragment key={artist.id}>
+                                <Link
+                                    to={`/artists/${artist.id}/`}
+                                    className="user-list-item__artist-link"
+                                >
+                                    {artist.username}
+                                </Link>
+                                {index < entity.artists.length - 1 && ", "}
+                            </Fragment>
+                        ))}
+                    </div>
+                )}
+
+                {showYear && entity.publication_date && (
+                    <div
+                        className="user-list-item__year"
+                        data-testid="user-list-item-year"
+                    >
+                        {moment(entity.publication_date).format("YYYY")}
+                    </div>
+                )}
+            </div>
+        </div>
     );
 };
 
