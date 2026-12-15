@@ -1,11 +1,9 @@
 import Container from "react-bootstrap/Container";
 import { Alert, Spinner } from "react-bootstrap";
-import { Card, Row, Col } from "react-bootstrap";
-import { Link } from "react-router-dom";
 
 import Pagination from "../Common/Pagination/Pagination";
+import ArtistListItem from "./ArtistListItem";
 import "./Artist.css";
-
 import ArtistService from "../../services/ArtistService";
 import { usePaginatedFetch } from "../../hooks/usePaginatedFetch";
 
@@ -60,37 +58,9 @@ const Artists = () => {
     return (
         <Container>
             <Pagination {...paginationProps} />
-            <Row>
-                {artists.map((artist) => (
-                    <Col key={artist.id} xs={12} className="mb-3">
-                        <Card
-                            style={{ maxWidth: "50%", maxHeight: "100%" }}
-                            className="mx-auto border-0 artist-card"
-                        >
-                            <Link to={`/artists/${artist.id}/`}>
-                                <Card.Img
-                                    src={artist.avatar}
-                                    className="img-fluid"
-                                    style={{
-                                        maxHeight: "50%",
-                                        maxWidth: "100%",
-                                    }}
-                                />
-                            </Link>
-                            <Card.Body>
-                                <Card.Title className="text-center">
-                                    <Link
-                                        to={`/artists/${artist.id}/`}
-                                        className="text-decoration-none"
-                                    >
-                                        {artist.username}
-                                    </Link>
-                                </Card.Title>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                ))}
-            </Row>
+            {artists.map((artist) => (
+                <ArtistListItem key={artist.id} artist={artist}/>
+            ))}
             <Pagination {...paginationProps} />
         </Container>
     );

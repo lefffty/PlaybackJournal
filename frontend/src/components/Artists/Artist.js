@@ -83,7 +83,7 @@ const Artist = (props) => {
 
     return (
         <div>
-            <Container>
+            <Container data-testid="artist-container">
                 <ArtistItem
                     artist={artist}
                     isAuthenticated={isAuthenticated}
