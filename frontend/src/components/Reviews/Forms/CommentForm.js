@@ -1,8 +1,9 @@
 import { useState } from "react";
-import Container from "react-bootstrap/Container";
 import { Alert, Button, Card, Form } from "react-bootstrap";
+import { FaCommentDots } from "react-icons/fa";
 
 import ReviewService from "../../../services/ReviewService";
+import "../ReviewDetail.css";
 
 const CommentForm = ({ reviewId, onCommentAdded }) => {
     const [validationError, setValidationError] = useState(false);
@@ -46,52 +47,67 @@ const CommentForm = ({ reviewId, onCommentAdded }) => {
     };
 
     return (
-        <Container>
-            <Card
-                className="border-0 mx-auto"
-                style={{ maxWidth: "500px" }}
-                data-testid="comment-form-card"
-            >
-                <Card.Body>
-                    <Form>
-                        {apiError && (
-                            <Alert
-                                variant="danger"
-                                data-testid="comment-form-api-error"
-                            >
-                                {apiError}
-                            </Alert>
-                        )}
+        <div className="comment-form">
+            <Card className="comment-form__card" data-testid="comment-form-card">
+                <div className="comment-form__header">
+                    <span className="comment-form__header-icon">
+                        <FaCommentDots />
+                    </span>
+                    <h3 className="comment-form__header-title">
+                        Оставить комментарий
+                    </h3>
+                </div>
+
+                {apiError && (
+                    <Alert
+                        variant="danger"
+                        data-testid="comment-form-api-error"
+                        className="comment-form__api-error"
+                        dismissible
+                        onClose={() => setApiError("")}
+                    >
+                        {apiError}
+                    </Alert>
+                )}
+
+                <Card.Body className="comment-form__body">
+                    <Form className="comment-form">
                         <Form.Group>
-                            <Form.Label className="mb-2">
+                            <Form.Label
+                                className="comment-form__label"
+                                htmlFor="comment-textarea"
+                            >
                                 Текст комментария
                             </Form.Label>
                             <Form.Control
+                                id="comment-textarea"
                                 as="textarea"
-                                rows={2}
+                                rows={3}
                                 value={commentData.text}
                                 onChange={onTextChange}
-                                className="mb-2"
                                 isInvalid={validationError}
                                 data-testid="comment-form-textarea"
+                                placeholder="Напишите комментарий..."
                             />
                             <Form.Control.Feedback type="invalid">
                                 Поле не может быть пустым
                             </Form.Control.Feedback>
                         </Form.Group>
-                        <Button
-                            type="submit"
-                            onClick={onSubmitClick}
-                            variant="light"
-                            disabled={submitting}
-                            data-testid="comment-form-submit"
-                        >
-                            Отправить
-                        </Button>
+                        <div className="comment-form__actions">
+                            <Button
+                                type="submit"
+                                onClick={onSubmitClick}
+                                disabled={submitting}
+                                data-testid="comment-form-submit"
+                                className="comment-form__submit"
+                            >
+                                Отправить
+                            </Button>
+                        </div>
                     </Form>
                 </Card.Body>
             </Card>
-        </Container>
+        </div>
     );
 };
 

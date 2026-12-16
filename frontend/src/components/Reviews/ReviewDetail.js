@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Card, Col, Row, Container, Alert, Spinner } from "react-bootstrap";
+import { Alert, Container, Spinner } from "react-bootstrap";
+import { FaCommentDots } from "react-icons/fa";
 
 import Review from "./Review";
 import CommentForm from "./Forms/CommentForm";
 import Comments from "./Comments";
 import ReviewService from "../../services/ReviewService";
+import "./ReviewDetail.css";
 
 const ReviewDetail = () => {
     const { reviewId } = useParams();
@@ -77,30 +79,25 @@ const ReviewDetail = () => {
     }
 
     return (
-        <Container data-testid="review-detail">
-            <Review review={review} />
-            <Container className="d-flex justify-content-center">
-                <Col md={8}>
-                    <Row>
-                        <Card
-                            className="d-flex align-items-center mt-3 border-0"
-                            style={{
-                                backgroundColor: "#60b1e73a",
-                                height: "30px",
-                                alignContent: "center",
-                                alignItems: "start",
-                            }}
-                        >
-                            <b data-testid="comments-count">
-                                Комментарии ({comments.length})
-                            </b>
-                        </Card>
-                    </Row>
-                    <Row>
-                        <Comments comments={comments} />
-                    </Row>
-                </Col>
-            </Container>
+        <Container data-testid="review-detail" className="review-detail-page">
+            <div className="review-detail__review">
+                <Review review={review} />
+            </div>
+
+            <section className="review-detail__comments-section">
+                <header className="review-detail__comments-header">
+                    <span className="review-detail__comments-icon">
+                        <FaCommentDots />
+                    </span>
+                    <h2 className="review-detail__comments-title">
+                        <span data-testid="comments-count">
+                            Комментарии ({comments.length})
+                        </span>
+                    </h2>
+                </header>
+                <Comments comments={comments} />
+            </section>
+
             {isAuthenticated && (
                 <CommentForm
                     reviewId={reviewId}
