@@ -1,40 +1,59 @@
-import { Card, Col, Row } from "react-bootstrap"
-import HeartIcon from "../Common/HeartIcon/HeartIcon"
+import { FaTag, FaInfoCircle } from "react-icons/fa";
 
-const GenreItem = ({genre, isAuthenticated, userGenreData, onFavouriteClick}) => {
+import HeartIcon from "../Common/HeartIcon/HeartIcon";
+
+const GenreItem = ({
+    genre,
+    isAuthenticated,
+    userGenreData,
+    onFavouriteClick,
+}) => {
+    const descriptionText = genre.description?.trim();
+
     return (
-        <Row md={2}>
-            <Col md={9}>
-                <Card.Title className="fs-2">
-                    {genre.name}
-                </Card.Title>
-                <Card.Text className="fs-4">
-                    {genre.description != null && genre.description !== ''
-                        ? (
-                            <>
-                                {genre.description}
-                            </>
-                        )
-                        : (
-                            <>
-                                <div className="ms-3">
-                                    Описания пока нет
-                                </div>
-                            </>
-                        )
-                    }
-                </Card.Text>
-            </Col>
-            <Col md={2}>
-                {isAuthenticated && (
-                        <>
-                            <HeartIcon initialValue={userGenreData.favourite} onClick={onFavouriteClick}/>
-                        </>
-                    )
-                }
-            </Col>
-        </Row>
-    )
-}
+        <div className="genre-header" data-testid="genre-header">
+            <div className="genre-header__body">
+                <div className="genre-header__title-row">
+                    <div className="genre-header__title-wrap">
+                        <span className="genre-header__icon">
+                            <FaTag />
+                        </span>
+                        <h1
+                            className="genre-header__title"
+                            data-testid="genre-name"
+                        >
+                            {genre.name}
+                        </h1>
+                    </div>
+                    {isAuthenticated && (
+                        <div className="genre-header__favourite">
+                            <HeartIcon
+                                initialValue={userGenreData.favourite}
+                                onClick={onFavouriteClick}
+                            />
+                        </div>
+                    )}
+                </div>
+
+                <div className="genre-header__meta">
+                    <div className="genre-meta-row">
+                        <FaInfoCircle className="genre-meta-row__icon" />
+                        <span className="genre-meta-row__label">Описание</span>
+                        <span
+                            className={`genre-meta-row__value genre-description ${
+                                !descriptionText
+                                    ? "genre-description--empty"
+                                    : ""
+                            }`}
+                            data-testid="genre-description"
+                        >
+                            {descriptionText || "Описания пока нет"}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 export default GenreItem;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
-import { Alert, Card, Spinner } from "react-bootstrap";
+import { Alert, Spinner } from "react-bootstrap";
 import { useParams } from "react-router-dom";
 
 import GenreService from "../../services/GenreService";
@@ -85,36 +85,33 @@ const Genre = () => {
     }
 
     return (
-        <div>
-            <Container>
-                <Card data-testid="genre-card" className="mb-3 border-0">
-                    <Card.Body>
-                        <GenreItem
-                            genre={genre}
-                            isAuthenticated={isAuthenticated}
-                            onFavouriteClick={onFavouriteClick}
-                            userGenreData={userGenreData}
-                        />
-                        <ItemGrid
-                            itemId={genre.id}
-                            urlPathName="genre"
-                            items={genre.artists}
-                            itemsName="Исполнители"
-                            urlPath="artists"
-                            kind="artists"
-                        />
-                        <ItemGrid
-                            itemId={genre.id}
-                            urlPathName="genre"
-                            items={genre.albums}
-                            itemsName="Альбомы"
-                            urlPath="albums"
-                            kind="albums"
-                        />
-                    </Card.Body>
-                </Card>
-            </Container>
-        </div>
+        <Container
+            data-testid="genre-card"
+            className="genre-detail-page"
+        >
+            <GenreItem
+                genre={genre}
+                isAuthenticated={isAuthenticated}
+                onFavouriteClick={onFavouriteClick}
+                userGenreData={userGenreData}
+            />
+            <ItemGrid
+                itemId={genre.id}
+                urlPathName="genre"
+                items={genre.artists}
+                itemsName="Исполнители"
+                urlPath="artists"
+                kind="artists"
+            />
+            <ItemGrid
+                itemId={genre.id}
+                urlPathName="genre"
+                items={genre.albums}
+                itemsName="Альбомы"
+                urlPath="albums"
+                kind="albums"
+            />
+        </Container>
     );
 };
 
