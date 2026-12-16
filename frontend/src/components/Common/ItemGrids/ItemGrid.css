@@ -1,0 +1,135 @@
+/* ===================== ItemGrid ===================== */
+.item-grid {
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(32, 38, 54, 0.07);
+}
+
+.item-grid__body {
+  padding: 1.5rem 1.75rem;
+}
+
+.item-grid__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #252b3c;
+}
+
+.item-grid__see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #252b3c;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.item-grid__see-all:hover {
+  color: #5868ca;
+}
+
+.item-grid__see-all-arrow {
+  font-size: 0.95rem;
+  color: #858b99;
+  transition: transform 0.25s ease, color 0.18s ease;
+}
+
+.item-grid__see-all:hover .item-grid__see-all-arrow {
+  color: #5868ca;
+  transform: translateX(4px);
+}
+
+/* Grid */
+.item-grid__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+/* Item */
+.item-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: transform 0.25s ease;
+}
+
+.item-grid__item:hover {
+  transform: translateY(-3px);
+}
+
+.item-grid__cover-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #eef0f5;
+  box-shadow: 0 4px 14px rgba(32, 38, 54, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.item-grid__item:hover .item-grid__cover-wrap {
+  box-shadow: 0 10px 26px rgba(32, 38, 54, 0.16);
+}
+
+.item-grid__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.item-grid__item:hover .item-grid__cover {
+  transform: scale(1.04);
+}
+
+.item-grid__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #252b3c;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.item-grid__item:hover .item-grid__name {
+  color: #5868ca;
+}
+
+/* Empty state */
+.item-grid__empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.item-grid__empty-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #858b99;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 575px) {
+  .item-grid__body {
+    padding: 1.25rem;
+  }
+
+  .item-grid__grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .item-grid__name {
+    font-size: 0.88rem;
+  }
+}

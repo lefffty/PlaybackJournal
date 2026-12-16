@@ -120,7 +120,7 @@ describe("PlaylistHeader component", () => {
             });
             expect(
                 screen.getByTestId("playlist-average-rating")
-            ).toHaveTextContent("- / 10.0");
+            ).toHaveTextContent("-/ 10.0");
         });
     });
 

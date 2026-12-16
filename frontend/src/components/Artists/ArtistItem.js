@@ -1,64 +1,78 @@
-import { Card, Col, Row } from "react-bootstrap"
-import { Link } from "react-router-dom"
-import React from "react";
+import { Card, Row, Col } from "react-bootstrap";
+import { FaInfoCircle } from "react-icons/fa";
 
 import HeartIcon from "../Common/HeartIcon/HeartIcon";
 
+const ArtistItem = ({
+    artist,
+    isAuthenticated,
+    onFavouriteClick,
+    userArtistData,
+}) => {
+    const descriptionText = artist.description?.trim();
 
-const ArtistItem = ({artist, isAuthenticated, userArtistData, onFavouriteClick}) => {
     return (
-        <Card data-testid="artist-item" className="mb-3 border-0">
-            <Row className="g-0">
-                <Col md={4}>
-                    <Card.Img
-                        src={artist.avatar}
-                        data-testid="artist-item-avatar"
-                    />
-                </Col>
-                <Col md={8}>
-                    <Card.Body>
-                        <Row>
-                            <Col md={11} className="mb-3">
-                                <Card.Title data-testid="artist-item-username" className="fs-1">
+        <Card data-testid="artist-header" className="artist-header">
+            <Card.Body className="artist-header__body">
+                <Row className="g-4 align-items-center">
+                    <Col xs={12} md={4}>
+                        <div className="artist-header__avatar-wrap">
+                            <Card.Img
+                                data-testid="artist-avatar"
+                                src={artist.avatar}
+                                className="artist-header__avatar"
+                                alt={artist.username}
+                            />
+                        </div>
+                    </Col>
+                    <Col xs={12} md={8}>
+                        <div className="artist-header__info">
+                            <div className="artist-header__title-row">
+                                <h1
+                                    className="artist-header__title"
+                                    data-testid="artist-name"
+                                >
                                     {artist.username}
-                                </Card.Title>
-                                <Card.Text data-testid="artist-item-description">
-                                    {artist.description}
-                                </Card.Text>
-                                <Card.Text className="fs-4">
-                                    <span><b>Жанры</b>: </span>
-                                    <span>
-                                        {artist.genres.map(
-                                            (genre, index) => (
-                                                <React.Fragment>
-                                                    <Link to={`/genres/${genre.id}/`} data-testid="artist-item-genre" className="text-decoration-none">
-                                                        {genre.name}
-                                                    </Link>
-                                                    {index < artist.genres.length - 1 && ', '}
-                                                </React.Fragment>
-                                            )
-                                        )}
-                                    </span>
-                                </Card.Text>
-                            </Col>
-                            <Col md={1}>
-                                <Row>
-                                    {isAuthenticated && (                                            
-                                        <>
-                                            <HeartIcon
-                                                initialValue={userArtistData.favourite}
-                                                onClick={onFavouriteClick}
-                                            />
-                                        </>
-                                    )}
-                                </Row>
-                            </Col>
-                        </Row>
-                    </Card.Body>
-                </Col>
-            </Row>
+                                </h1>
+                                {isAuthenticated && (
+                                    <div className="artist-header__favourite">
+                                        <HeartIcon
+                                            initialValue={
+                                                userArtistData.favourite
+                                            }
+                                            onClick={onFavouriteClick}
+                                        />
+                                    </div>
+                                )}
+                            </div>
+
+                            {artist.description !== undefined && (
+                                <div className="artist-header__meta">
+                                    <div className="artist-meta-row">
+                                        <FaInfoCircle className="artist-meta-row__icon" />
+                                        <span className="artist-meta-row__label">
+                                            О исполнителе
+                                        </span>
+                                        <span
+                                            className={`artist-meta-row__value artist-description ${
+                                                !descriptionText
+                                                    ? "artist-description--empty"
+                                                    : ""
+                                            }`}
+                                            data-testid="artist-description"
+                                        >
+                                            {descriptionText ||
+                                                "Описания пока нет"}
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </Col>
+                </Row>
+            </Card.Body>
         </Card>
-    )
+    );
 };
 
 export default ArtistItem;
