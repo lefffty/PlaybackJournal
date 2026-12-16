@@ -101,6 +101,8 @@
 
 .artist-list__cover-link {
   display: block;
+  height: 100%;
+  width: 100%;
   line-height: 0;
 }
 
