@@ -1,7 +1,208 @@
-.album-cover:hover {
-    transform: scale(1.03);
+/* ===================== Page wrapper ===================== */
+.artist-list-page {
+  padding-bottom: 1rem;
 }
 
-.album-cover {
-    transition: transform 0.3s ease;
+.artist-list__container {
+  width: min(100% - 3rem, 1320px);
+  margin: 0 auto;
+}
+
+/* ===================== Card ===================== */
+.artist-list__card {
+  border: 1px solid rgba(32, 38, 54, 0.07);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(32, 38, 54, 0.07);
+}
+
+.artist-list__body {
+  padding: 1.75rem;
+}
+
+/* ===================== Header ===================== */
+.artist-list__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(32, 38, 54, 0.07);
+}
+
+.artist-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(88, 104, 202, 0.1);
+  color: #5868ca;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.artist-list__title {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #252b3c;
+  margin: 0;
+  line-height: 1.15;
+  flex: 1;
+  min-width: 0;
+}
+
+.artist-list__count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(88, 104, 202, 0.1);
+  color: #5868ca;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ===================== Grid ===================== */
+.artist-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+/* ===================== Item ===================== */
+.artist-list__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform 0.25s ease;
+}
+
+.artist-list__item:hover {
+  transform: translateY(-3px);
+}
+
+.artist-list__cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #eef0f5;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 14px rgba(32, 38, 54, 0.1);
+  transition: box-shadow 0.35s ease;
+}
+
+.artist-list__item:hover .artist-list__cover-wrap {
+  box-shadow: 0 10px 26px rgba(32, 38, 54, 0.16);
+}
+
+.artist-list__cover-link {
+  display: block;
+  line-height: 0;
+}
+
+.artist-list__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.artist-list__item:hover .artist-list__cover {
+  transform: scale(1.04);
+}
+
+.artist-list__name-link {
+  text-decoration: none;
+  color: #252b3c;
+  transition: color 0.18s ease;
+}
+
+.artist-list__name-link:hover {
+  color: #5868ca;
+}
+
+.artist-list__name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist-list__artists {
+  font-size: 0.82rem;
+  color: #858b99;
+  line-height: 1.4;
+  margin-top: 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist-list__artist-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.artist-list__artist-link:hover {
+  color: #5868ca;
+}
+
+.artist-list__year {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #858b99;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  margin-top: 0.2rem;
+}
+
+/* ===================== Empty state ===================== */
+.artist-list__empty {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.artist-list__empty-text {
+  margin: 0;
+  font-size: 1rem;
+  color: #858b99;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 575px) {
+  .artist-list__container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .artist-list__body {
+    padding: 1.25rem;
+  }
+
+  .artist-list__grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  .artist-list__header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .artist-list__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 0.95rem;
+  }
 }
