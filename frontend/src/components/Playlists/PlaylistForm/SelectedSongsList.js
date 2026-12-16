@@ -1,28 +1,31 @@
-import { ListGroup, Button } from "react-bootstrap";
+import { FaMusic, FaTimes } from "react-icons/fa";
 
 const SelectedSongsList = ({ songs, onRemove }) => {
     if (!songs.length) return null;
 
     return (
-        <ListGroup className="mt-2" data-testid="selected-songs-list">
-            {songs.map((song) => (
-                <ListGroup.Item
+        <div className="selected-songs" data-testid="selected-songs-list">
+            {songs.map((song, index) => (
+                <div
                     key={song.id}
-                    className="d-flex justify-content-between align-items-center"
+                    className="selected-song"
                     data-testid={`selected-song-item-${song.id}`}
                 >
-                    {song.name}
-                    <Button
-                        variant="outline-danger"
-                        size="sm"
+                    <span className="selected-song__index">{index + 1}</span>
+                    <FaMusic className="selected-song__icon" />
+                    <span className="selected-song__name">{song.name}</span>
+                    <button
+                        type="button"
+                        className="selected-song__remove"
                         onClick={() => onRemove(song.id)}
                         data-testid={`selected-song-remove-${song.id}`}
+                        aria-label={`Удалить ${song.name}`}
                     >
-                        ✕
-                    </Button>
-                </ListGroup.Item>
+                        <FaTimes />
+                    </button>
+                </div>
             ))}
-        </ListGroup>
+        </div>
     );
 };
 

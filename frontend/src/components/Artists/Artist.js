@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Container } from "react-bootstrap";
+import { Alert, Container, Spinner } from "react-bootstrap";
 
 import '../Albums/Album.css';
 import './Lists/ArtistList.css';
@@ -65,20 +65,22 @@ const Artist = (props) => {
         )
     }
 
-    if (!artist){
+    if (error) {
         return (
-            <div>
-                Loading...
-            </div>
-        )
+            <Alert data-testid="albums-error">
+                <Alert.Heading>Error: {error}</Alert.Heading>
+            </Alert>
+        );
     }
 
-    if (error){
+    if (!artist) {
         return (
-            <div>
-                Error: {error}
-            </div>
-        )
+            <Spinner
+                data-testid="albums-spinner"
+                animation="grow"
+                variant="primary"
+            />
+        );
     }
 
     return (

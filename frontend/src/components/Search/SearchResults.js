@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
 import { useSearchParams } from "react-router-dom";
+import { Alert, Spinner } from "react-bootstrap";
 
 import SearchService from "./../../services/SearchService";
 import SearchAlbums from "./SearchAlbums";
@@ -30,12 +31,22 @@ const SearchResults = () => {
       .finally(() => setLoading(false));
   }, [searchQuery]);
 
-  if (loading) {
-    return <Container>Loading...</Container>;
+  if (error) {
+      return (
+          <Alert data-testid="albums-error">
+              <Alert.Heading>Error: {error}</Alert.Heading>
+          </Alert>
+      );
   }
 
-  if (error) {
-    return <Container>Error: {error}</Container>;
+  if (loading) {
+      return (
+          <Spinner
+              data-testid="albums-spinner"
+              animation="grow"
+              variant="primary"
+          />
+      );
   }
 
   return (

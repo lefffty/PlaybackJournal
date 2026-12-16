@@ -13,7 +13,7 @@ from rest_framework.permissions import (
 from rest_framework.pagination import PageNumberPagination
 from django.contrib.auth import get_user_model
 from django.http import HttpRequest
-from django.db.models import Model, Q
+from django.db.models import Model
 
 from .serializers import (
     UserCreateSerializer,

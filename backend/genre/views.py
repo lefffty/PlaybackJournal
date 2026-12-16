@@ -43,7 +43,7 @@ class GenreViewSet(
         genre = self.get_object()
         artists = genre.artists.all()
         page = self.paginate_queryset(artists)
-        serializer = ArtistSimpleSerializer(page, many=True, context={"request": request})
+        serializer = ArtistSimpleSerializer(page, many=True)
         return self.get_paginated_response(serializer.data)
 
     @action(
@@ -55,7 +55,7 @@ class GenreViewSet(
         genre = self.get_object()
         albums = genre.albums.all().prefetch_related("artists")
         page = self.paginate_queryset(albums)
-        serializer = AlbumGenreSerializer(page, many=True, context={"request": request})
+        serializer = AlbumGenreSerializer(page, many=True)
         return self.get_paginated_response(serializer.data)
 
     @action(
