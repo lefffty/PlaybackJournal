@@ -9,6 +9,7 @@ import UserService from "../../services/UserService";
 import PlaylistHeader from "./PlaylistHeader";
 import PlaylistSongsList from "./PlaylistSongsList";
 import DeletePlaylistModal from "./DeletePlaylistModal";
+import "./PlaylistDetail.css";
 
 const PLAYLISTS_LIST_PATH = "/playlists/";
 
@@ -133,7 +134,7 @@ const Playlist = () => {
 
     return (
         <div>
-            <Container className="w-75">
+            <Container className="playlist-detail-page">
                 <PlaylistHeader
                     playlist={playlist}
                     isAuthenticated={isAuthenticated}

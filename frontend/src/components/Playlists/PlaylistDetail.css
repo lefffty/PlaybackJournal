@@ -1,0 +1,352 @@
+/* ===================== Page wrapper ===================== */
+.playlist-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+/* ===================== Playlist Header ===================== */
+.playlist-header {
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(32, 38, 54, 0.07);
+  overflow: hidden;
+}
+
+.playlist-header__body {
+  padding: 1.75rem;
+}
+
+.playlist-header__cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(32, 38, 54, 0.14);
+  background: #eef0f5;
+}
+
+.playlist-header__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.playlist-header__info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.playlist-header__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.playlist-header__title {
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #252b3c;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.playlist-header__favourite {
+  flex-shrink: 0;
+}
+
+.playlist-header__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.playlist-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #252b3c;
+  font-size: 1rem;
+  flex-wrap: wrap;
+}
+
+.playlist-meta-row__icon {
+  color: #858b99;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.playlist-meta-row__label {
+  color: #858b99;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  min-width: 100px;
+  padding-top: 0.12rem;
+}
+
+.playlist-meta-row__value {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-author-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #252b3c;
+}
+
+.playlist-description {
+  color: #58616e;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.playlist-description--empty {
+  color: #858b99;
+  font-style: italic;
+}
+
+.playlist-rating-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.playlist-rating-stat__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #252b3c;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.playlist-rating-stat__divider {
+  color: #858b99;
+  font-size: 0.95rem;
+}
+
+/* Owner actions */
+.playlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(32, 38, 54, 0.07);
+}
+
+.playlist-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(32, 38, 54, 0.09);
+  background: #fff;
+  color: #5868ca;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.playlist-action-btn:hover {
+  background: rgba(88, 104, 202, 0.08);
+  border-color: rgba(88, 104, 202, 0.35);
+  color: #3546a7;
+  transform: translateY(-1px);
+}
+
+.playlist-action-btn--danger {
+  color: #e03131;
+  border-color: rgba(224, 49, 49, 0.2);
+}
+
+.playlist-action-btn--danger:hover {
+  background: rgba(224, 49, 49, 0.08);
+  border-color: rgba(224, 49, 49, 0.45);
+  color: #b02525;
+}
+
+/* User rating block */
+.playlist-user-rating {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(216, 222, 255, 0.24),
+    rgba(216, 222, 255, 0.08)
+  );
+  border: 1px solid rgba(88, 104, 202, 0.12);
+}
+
+.playlist-user-rating__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #5868ca;
+  margin-bottom: 0.55rem;
+}
+
+/* ===================== Playlist Songs ===================== */
+.playlist-songs {
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(32, 38, 54, 0.07);
+}
+
+.playlist-songs__body {
+  padding: 1.5rem 1.75rem;
+}
+
+.playlist-songs__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #252b3c;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.playlist-songs__title-icon {
+  color: #5868ca;
+  font-size: 1rem;
+}
+
+.playlist-songs__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-song-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0.6rem;
+  border-radius: 12px;
+  border-bottom: 1px solid rgba(32, 38, 54, 0.05);
+  transition: background 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.playlist-song-row:last-child {
+  border-bottom: 0;
+}
+
+.playlist-song-row:hover {
+  background: rgba(88, 104, 202, 0.045);
+}
+
+.playlist-song-row__index {
+  width: 28px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #858b99;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.playlist-song-row__name {
+  flex: 1;
+  min-width: 0;
+  color: #252b3c;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-song-row:hover .playlist-song-row__name {
+  color: #5868ca;
+}
+
+.playlist-song-row__duration {
+  width: 64px;
+  text-align: right;
+  color: #858b99;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Empty songs */
+.playlist-songs__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.playlist-songs__empty-icon {
+  font-size: 2rem;
+  color: #c4c8d4;
+}
+
+.playlist-songs__empty-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #858b99;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 991px) {
+  .playlist-header__cover-wrap {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .playlist-header__info {
+    height: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .playlist-header__body {
+    padding: 1.25rem;
+  }
+
+  .playlist-songs__body {
+    padding: 1.25rem;
+  }
+
+  .playlist-meta-row__label {
+    min-width: 90px;
+    font-size: 0.72rem;
+  }
+
+  .playlist-song-row {
+    gap: 0.6rem;
+    padding: 0.65rem 0.35rem;
+  }
+
+  .playlist-song-row__duration {
+    width: 52px;
+    font-size: 0.82rem;
+  }
+}
