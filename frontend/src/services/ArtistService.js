@@ -21,8 +21,12 @@ class ArtistService{
         return AxiosInstance.get(`/api/artists/${id}/favourite/`);
     }
 
-    favouriteArtist(id){
+    toggleFavouriteArtist(id){
         return AxiosInstance.post(`/api/artists/${id}/favourite/`);
+    }
+
+    untoggleFavouriteArtist(id){
+        return AxiosInstance.delete(`/api/artists/${id}/favourite/`);
     }
 }
 
