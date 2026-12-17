@@ -60,10 +60,18 @@ const Genre = () => {
     const onFavouriteClick = () => {
         const prev = userGenreData.favourite;
         setUserGenreData((s) => ({ ...s, favourite: !prev }));
-        GenreService.favouriteGenre(id).catch((e) => {
-            setUserGenreData((s) => ({ ...s, favourite: prev }));
-            setError(e.toString());
-        });
+
+        if (!prev){
+            GenreService.toggleFavouriteGenre(id).catch((e) => {
+                setUserGenreData((s) => ({ ...s, favourite: prev }));
+                setError(e.toString());
+            });
+        } else {
+            GenreService.untoggleFavouriteGenre(id).catch((e) => {
+                setUserGenreData((s) => ({ ...s, favourite: prev }));
+                setError(e.toString());
+            });
+        }
     };
 
     if (error) {

@@ -22,8 +22,12 @@ class GenreService {
         return AxiosInstance.get(`/api/genres/${id}/favourite/`);
     }
 
-    favouriteGenre(id){
+    toggleFavouriteGenre(id){
         return AxiosInstance.post(`/api/genres/${id}/favourite/`);
+    }
+
+    untoggleFavouriteGenre(id){
+        return AxiosInstance.delete(`/api/genres/${id}/favourite/`);
     }
 }
 
