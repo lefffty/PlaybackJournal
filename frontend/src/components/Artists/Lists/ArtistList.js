@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Card, Alert, Spinner } from "react-bootstrap";
 import Container from "react-bootstrap/Container";
-import moment from "moment";
+import { formatYear } from "../../../utils/date";
 import { FaCompactDisc, FaUsers } from "react-icons/fa";
 
 import ArtistService from "../../../services/ArtistService";
@@ -182,9 +182,7 @@ const ArtistList = ({ dataType }) => {
                                                         )}
                                                     {item.publication_date && (
                                                         <div className="artist-list__year">
-                                                            {moment(
-                                                                item.publication_date
-                                                            ).format("YYYY")}
+                                                            {formatYear(item.publication_date)}
                                                         </div>
                                                     )}
                                                 </>

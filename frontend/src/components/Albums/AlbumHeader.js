@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import moment from "moment";
+import { formatDate } from "../../utils/date";
 import {
     FaUser,
     FaTags,
@@ -90,9 +90,7 @@ const AlbumHeader = ({
                                         Выпущен
                                     </span>
                                     <span>
-                                        {moment(album.publication_date).format(
-                                            "D MMMM YYYY"
-                                        )}
+                                        {formatDate(album.publication_date)}
                                     </span>
                                 </div>
 

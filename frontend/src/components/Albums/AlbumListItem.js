@@ -1,4 +1,4 @@
-import moment from "moment";
+import { formatDateTime } from "../../utils/date";
 import React from "react";
 import { Card, Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
@@ -48,7 +48,7 @@ const AlbumListItem = ({ album }) => (
                     <Card.Text className="album-list-meta">
                         <span className="album-list-label">Выпущен</span>
                         <span data-testid="album-list-item-publication-date">
-                            {moment(album.publication_date).format("Do MMMM YYYY")}
+                            {formatDateTime(album.publication_date)}
                         </span>
                     </Card.Text>
                     <Card.Text className="album-list-meta">

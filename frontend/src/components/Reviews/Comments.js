@@ -1,6 +1,6 @@
 import { Card } from "react-bootstrap";
 import { FaRegUser, FaCalendarAlt, FaCommentDots } from "react-icons/fa";
-import moment from "moment";
+import { formatDateTime } from "../../utils/date";
 
 import CommentReaction from "../Common/Reactions/Comment/Reaction";
 import "./ReviewDetail.css";
@@ -55,9 +55,7 @@ const Comments = ({ comments }) => {
                                         data-testid={`comment-date-${comment.id}`}
                                     >
                                         <FaCalendarAlt aria-hidden="true" />
-                                        {moment(comment.created_at).format(
-                                            "D MMMM YYYY [г.] HH:mm"
-                                        )}
+                                        {formatDateTime(comment.created_at)}
                                     </div>
                                 </div>
 

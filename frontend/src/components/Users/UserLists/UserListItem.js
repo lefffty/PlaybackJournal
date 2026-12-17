@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
-import moment from "moment";
+import { formatYear } from "../../../utils/date";
 
 const MEDIA_BASE_URL = "http://localhost:8000";
 
@@ -77,7 +77,7 @@ const UserListItem = ({ item, entity, config }) => {
                         className="user-list-item__year"
                         data-testid="user-list-item-year"
                     >
-                        {moment(entity.publication_date).format("YYYY")}
+                        {formatYear(entity.publication_date)}
                     </div>
                 )}
             </div>

@@ -1,6 +1,5 @@
-import React from "react";
 import {Card, Row, Col} from "react-bootstrap";
-import moment from "moment";
+import { formatDateTime } from "../../utils/date";
 import {Link} from "react-router-dom";
 
 import ReviewReaction from "../Common/Reactions/Review/Reaction";
@@ -51,7 +50,7 @@ const Review = ({review, albumId}) => {
                             }}
                         >
                             <div data-testid={"review-updated-at"}>
-                                {moment(review.updated_at).format('D MMMM YYYY [г.] HH:mm')}
+                                {formatDateTime(review.updated_at)}
                             </div>
                             {currentAlbumId !== 0 ? (
                                 <>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import moment from "moment";
+import {formatDateOrdinal} from "../../../utils/date";
 import { Card, Row, Col, Alert, Spinner, Container, Button } from "react-bootstrap";
 import { FaUser, FaAt, FaCalendarAlt, FaEnvelope } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -112,7 +112,7 @@ const Profile = () => {
                             <Card.Text className="profile-meta-row" data-testid="profile-registration-date">
                                 <FaCalendarAlt className="profile-meta-icon" aria-hidden="true" />
                                 <span>
-                                    Joined {moment(profile.registration_date).format("Do MMMM YYYY")}
+                                    Joined {formatDateOrdinal(profile.registration_date)}
                                 </span>
                             </Card.Text>
                             <Row className="profile-actions g-2">
