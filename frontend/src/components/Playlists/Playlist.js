@@ -87,10 +87,17 @@ const Playlist = () => {
     const onFavouriteClick = () => {
         const prev = userPlaylistData.favourite;
         setUserPlaylistData((s) => ({ ...s, favourite: !prev }));
-        PlaylistService.favouritePlaylist(id).catch((e) => {
-            setUserPlaylistData((s) => ({ ...s, favourite: prev }));
-            setError(e.toString());
-        });
+        if (!prev){
+            PlaylistService.toggleFavouritePlaylist(id).catch((e) => {
+                setUserPlaylistData((s) => ({ ...s, favourite: prev }));
+                setError(e.toString());
+            });
+        } else {
+            PlaylistService.untoggleFavouritePlaylist(id).catch((e) => {
+                setUserPlaylistData((s) => ({ ...s, favourite: prev }));
+                setError(e.toString());
+            });
+        }
     };
 
     const onRatingChange = (value) => {

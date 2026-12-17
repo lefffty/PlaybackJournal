@@ -21,8 +21,12 @@ class PlaylistService{
         return AxiosInstance.get(`/api/playlists/${id}/status/`);
     }
 
-    favouritePlaylist(id){
+    toggleFavouritePlaylist(id){
         return AxiosInstance.post(`/api/playlists/${id}/favourite/`);
+    }
+
+    untoggleFavouritePlaylist(id){
+        return AxiosInstance.delete(`/api/playlists/${id}/favourite/`);
     }
 
     ratePlaylist(id, data){
