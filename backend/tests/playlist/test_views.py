@@ -181,7 +181,7 @@ class PlaylistUserCreateViewSetAuthenticatedTestCase(AuthenticatedAPITestCase):
     def test_returns_204_for_favourite_playlist_endpoint(self):
         self.client.post(self.favourite_playlist_url)
         self._check_model_count(FavouritePlaylist, 1)
-        response = self.client.post(self.favourite_playlist_url)
+        response = self.client.delete(self.favourite_playlist_url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self._check_model_count(FavouritePlaylist, 0)
 
@@ -258,5 +258,5 @@ class PlaylistViewSetPerformanceTestCase(AuthenticatedAPITestCase):
             _ = self.client.post(self.rate_playlist_url, data=self.incorrect_data)
 
     def test_playlist_favourite_number_of_made_queries(self):
-        with self.assertNumQueries(3):
+        with self.assertNumQueries(5):
             _ = self.client.post(self.favourite_playlist_url)

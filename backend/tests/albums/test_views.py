@@ -207,7 +207,7 @@ class UserAlbumsPreferencesViewSetAuthenticatedUserTestCase(AuthenticatedAPITest
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
     def test_returns_204_for_existing_favourite_album_record(self):
-        response = self.client.post(self.existent_favour_album_url)
+        response = self.client.delete(self.existent_favour_album_url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
     def test_returns_404_for_rated_nonexistent_album(self):
@@ -243,7 +243,7 @@ class UserAlbumsPreferencesViewSetAuthenticatedUserTestCase(AuthenticatedAPITest
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
     def test_returns_204_for_existing_listened_album_record(self):
-        response = self.client.post(self.existent_listened_album_url)
+        response = self.client.delete(self.existent_listened_album_url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
     def test_returns_404_for_wishlist_nonexistent_album(self):
@@ -255,7 +255,7 @@ class UserAlbumsPreferencesViewSetAuthenticatedUserTestCase(AuthenticatedAPITest
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
     def test_returns_204_for_existing_wishlist_album_record(self):
-        response = self.client.post(self.existent_wishlist_album_url)
+        response = self.client.delete(self.existent_wishlist_album_url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
 
@@ -292,6 +292,10 @@ class AlbumViewSetPerformanceTestCase(AuthenticatedAPITestCase):
         super().setUpTestData()
         cls.album1 = AlbumFactory()
         cls.album2 = AlbumFactory()
+        FavouriteAlbumFactory(user=cls.user, album=cls.album2)
+        RatedAlbumFactory(user=cls.user, album=cls.album2)
+        ListenedAlbumFactory(user=cls.user, album=cls.album2)
+        WishlistAlbumFactory(user=cls.user, album=cls.album2)
         cls.list_url = reverse("albums-list")
         cls.detail_url = reverse("albums-detail", kwargs={"pk": cls.album1.pk})
         cls.review_list_url = reverse("albums-reviews", kwargs={"pk": cls.album1.pk})
@@ -301,6 +305,10 @@ class AlbumViewSetPerformanceTestCase(AuthenticatedAPITestCase):
         cls.rate_album_url = reverse("albums-rated", kwargs={"pk": cls.album1.pk})
         cls.listened_album_url = reverse("albums-listened", kwargs={"pk": cls.album1.pk})
         cls.wishlist_album_url = reverse("albums-wishlist", kwargs={"pk": cls.album1.pk})
+        cls.existent_favour_album_url = reverse("albums-favourite", kwargs={"pk": cls.album2.pk})
+        cls.existent_rate_album_url = reverse("albums-rated", kwargs={"pk": cls.album2.pk})
+        cls.existent_listened_album_url = reverse("albums-listened", kwargs={"pk": cls.album2.pk})
+        cls.existent_wishlist_album_url = reverse("albums-wishlist", kwargs={"pk": cls.album2.pk})
 
     def test_album_detail_number_of_made_queries(self):
         with self.assertNumQueries(6):
@@ -323,6 +331,19 @@ class AlbumViewSetPerformanceTestCase(AuthenticatedAPITestCase):
             _ = self.client.get(self.status_url)
 
     def test_toggle_new_albums_number_of_made_queries(self):
-        for url in (self.favour_album_url, self.wishlist_album_url, self.listened_album_url):
+        for url in (
+            self.favour_album_url, 
+            self.wishlist_album_url, 
+            self.listened_album_url
+        ):
             with self.assertNumQueries(3):
                 _ = self.client.post(url)
+
+    def test_untoggle_albums_number_of_made_queries(self):
+        for url in (
+            self.existent_favour_album_url, 
+            self.existent_wishlist_album_url, 
+            self.existent_listened_album_url
+        ):
+            with self.assertNumQueries(2):
+                _ = self.client.delete(url)

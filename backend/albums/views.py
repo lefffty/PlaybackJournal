@@ -148,17 +148,31 @@ class AlbumViewSet(
     def _toggle_album_item(self, request: HttpRequest, _Model: Model):
         album = self.get_object()
         user = request.user
-        params = {"album": album, "user": user}
-        instance = _Model.objects.filter(**params).first()
-        if instance:
+
+        filter_kwargs = {"album": album, "user": user}
+        
+        instance = _Model.objects.filter(**filter_kwargs)
+
+        if request.method == 'DELETE':
             instance.delete()
             return Response(status=status.HTTP_204_NO_CONTENT)
-        _Model.objects.create(**params)
-        return Response(status=status.HTTP_201_CREATED)
+        
+        if request.method == 'POST':
+            if instance.exists():
+                return Response(
+                    {"favourite": False},
+                    status=status.HTTP_200_OK,
+                )
+
+            _Model.objects.create(**filter_kwargs)
+            return Response(
+                {"favourite": True},
+                status=status.HTTP_201_CREATED,
+            )
 
     @action(
         detail=True,
-        methods=['POST'],
+        methods=['POST', 'DELETE'],
         url_path='favourite'
     )
     def favourite(self, request, pk):
@@ -166,7 +180,7 @@ class AlbumViewSet(
 
     @action(
         detail=True,
-        methods=['POST'],
+        methods=['POST', 'DELETE'],
         url_path='listened'
     )
     def listened(self, request, pk):
@@ -174,7 +188,7 @@ class AlbumViewSet(
 
     @action(
         detail=True,
-        methods=['POST'],
+        methods=['POST', 'DELETE'],
         url_path='wishlist'
     )
     def wishlist(self, request, pk):

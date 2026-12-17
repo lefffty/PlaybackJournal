@@ -64,7 +64,7 @@ class PlaylistViewSet(
 
     @action(
         detail=True,
-        methods=['POST'],
+        methods=['POST', 'DELETE'],
         url_path='favourite'
     )
     def favourite(self, request: HttpRequest, pk: int):
@@ -72,7 +72,7 @@ class PlaylistViewSet(
 
     @action(
         detail=True,
-        methods=['POST'],
+        methods=['POST', 'DELETE'],
         url_path='rated'
     )
     def rated(self, request: HttpRequest, pk: int):
@@ -82,18 +82,23 @@ class PlaylistViewSet(
         playlist = self.get_object()
         user = request.user
 
-        params = {
+        filter_kwargs = {
             'playlist': playlist,
             'user': user
         }
 
-        instance = FavouritePlaylist.objects.filter(**params).first()
+        instance = FavouritePlaylist.objects.filter(**filter_kwargs)
 
-        if instance:
+        if request.method == "DELETE":
             instance.delete()
             return Response(status=status.HTTP_204_NO_CONTENT)
-        FavouritePlaylist.objects.create(**params)
-        return Response(status=status.HTTP_201_CREATED)
+
+        if request.method == "POST":
+            _, created = FavouritePlaylist.objects.get_or_create(**filter_kwargs)
+            return Response(
+                {"favourite": created}, 
+                status=status.HTTP_201_CREATED if created else status.HTTP_200_OK
+            )
 
     def _set_rating(self, request: HttpRequest, pk: int):
         try:
