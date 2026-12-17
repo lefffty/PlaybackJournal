@@ -14,16 +14,28 @@ class AlbumService{
         return AxiosInstance.post(`/api/albums/${id}/rated/`, data);
     }
 
-    listenAlbum(id){
+    toggleListenedAlbum(id){
         return AxiosInstance.post(`/api/albums/${id}/listened/`);
     }
 
-    favouriteAlbum(id){
+    untoggleListenedAlbum(id){
+        return AxiosInstance.delete(`/api/albums/${id}/listened/`);
+    }
+
+    toggleFavouriteAlbum(id){
         return AxiosInstance.post(`/api/albums/${id}/favourite/`);
     }
 
-    wishlistAlbum(id){
+    untoggleFavouriteAlbum(id){
+        return AxiosInstance.delete(`/api/albums/${id}/favourite/`);        
+    }
+
+    toggleWishlistAlbum(id){
         return AxiosInstance.post(`/api/albums/${id}/wishlist/`)
+    }
+
+    untoggleWishlistAlbum(id){
+        return AxiosInstance.delete(`/api/albums/${id}/wishlist/`)
     }
 
     userAlbum(id){

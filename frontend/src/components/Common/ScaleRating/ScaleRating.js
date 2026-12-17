@@ -17,7 +17,7 @@ const ScaleRating = ({initialValue, onRatingChange, totalStars = 10, frozen = fa
         if (frozen) return;
         if (rating === 0) return;
         setRating(0);
-        if (onRatingChange) onRatingChange(0)
+        if (onRatingChange) onRatingChange(rating)
     }
 
     return (

@@ -108,10 +108,17 @@ const Album = () => {
             ...prevstate,
             listened: !prevstate.listened,
         }));
-        AlbumService.listenAlbum(id).catch((e) => {
-            setUserAlbumData((s) => ({...s, listened: prev}));
-            setError(e.toString());
-        });
+        if (prev){
+            AlbumService.untoggleListenedAlbum(id).catch((e) => {
+                setUserAlbumData((s) => ({...s, listened: prev}));
+                setError(e.toString());
+            });
+        } else {
+            AlbumService.toggleListenedAlbum(id).catch((e) => {
+                setUserAlbumData((s) => ({...s, listened: prev}));
+                setError(e.toString());
+            });
+        }
     };
 
     const onWishlistClick = () => {
@@ -120,10 +127,17 @@ const Album = () => {
             ...prevstate,
             wishlist: !prevstate.wishlist,
         }));
-        AlbumService.wishlistAlbum(id).catch((e) => {
-            setUserAlbumData((s) => ({...s, wishlist: prev}));
-            setError(e.toString());
-        });
+        if (prev){
+            AlbumService.untoggleWishlistAlbum(id).catch((e) => {
+                setUserAlbumData((s) => ({...s, wishlist: prev}));
+                setError(e.toString());
+            });
+        } else {
+            AlbumService.toggleWishlistAlbum(id).catch((e) => {
+                setUserAlbumData((s) => ({...s, wishlist: prev}));
+                setError(e.toString());
+            });
+        }
     };
 
     const onFavouriteClick = () => {
@@ -132,10 +146,17 @@ const Album = () => {
             ...prevstate,
             favourite: !prevstate.favourite,
         }));
-        AlbumService.favouriteAlbum(id).catch((e) => {
-            setUserAlbumData((state) => ({...state, favourite: prev}));
-            setError(e.toString());
-        });
+        if (prev){
+            AlbumService.untoggleFavouriteAlbum(id).catch((e) => {
+                setUserAlbumData((state) => ({...state, favourite: prev}));
+                setError(e.toString());
+            });
+        } else {
+            AlbumService.toggleFavouriteAlbum(id).catch((e) => {
+                setUserAlbumData((state) => ({...state, favourite: prev}));
+                setError(e.toString());
+            });
+        }
     };
 
     if (error) {
